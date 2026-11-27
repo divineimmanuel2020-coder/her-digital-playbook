@@ -118,10 +118,27 @@ function inject(html, name, content) {
   return html;
 }
 
+// HilltopAds popunder: placed just before </body> on every page that goes
+// through inlineChrome. The script itself lives in components/hilltopads.html.
+// Delete that file and rebuild to remove it from the whole site.
+function addHilltop(html) {
+  if (!fs.existsSync(abs('components/hilltopads.html'))) {
+    return html.replace(/<!--hdp:hilltopads-->[\s\S]*?<!--\/hdp:hilltopads-->\n?/, '');
+  }
+  const snippet = read('components/hilltopads.html').trim();
+  const wrapped = `<!--hdp:hilltopads-->\n${snippet}\n<!--/hdp:hilltopads-->`;
+  const blockRe = /<!--hdp:hilltopads-->[\s\S]*?<!--\/hdp:hilltopads-->/;
+  if (blockRe.test(html)) return html.replace(blockRe, () => wrapped);
+  const i = html.lastIndexOf('</body>');
+  if (i === -1) return html;
+  return html.slice(0, i) + wrapped + '\n' + html.slice(i);
+}
+
 function inlineChrome(html) {
   html = inject(html, 'header', headerHtml);
   html = inject(html, 'footer', footerHtml);
   html = inject(html, 'girlgang-popup', popupHtml);
+  html = addHilltop(html);
   return html;
 }
 
@@ -317,6 +334,7 @@ function homepage() {
   // fade-out when it loads the splash itself) and the <template> card
   // shells js/render.js clones for the category filter.
   html = html.replace(/<style id="hdp-tool-type-css">[\s\S]*?<\/style>\n?/g, ''); // old homepage tool-card styles: strip if present
+  html = addHilltop(html);
   return html;
 }
 
