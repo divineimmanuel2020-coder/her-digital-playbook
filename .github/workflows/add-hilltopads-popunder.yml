@@ -1,0 +1,125 @@
+# One-click: adds the HilltopAds popunder script (zone #7667529) to every page of the site.
+# How to run it: GitHub repo -> Actions tab -> "Add HilltopAds popunder" -> Run workflow.
+# It saves the script in components/hilltopads.html and teaches scripts/build.mjs to place it
+# just before </body> on every generated page, so it survives every future rebuild.
+# To remove it later: delete components/hilltopads.html and re-run the build.
+name: Add HilltopAds popunder
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  popunder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Add the script and rebuild the site
+        run: |
+          cat > components/hilltopads.html <<'HTMLEOF'
+          <script>
+          (function(xvuwqp){
+          var d = document,
+              s = d.createElement('script'),
+              l = d.currentScript || d.scripts[d.scripts.length - 1];
+          s.settings = xvuwqp || {};
+          s.src = "\/\/faithfuloccasion.com\/ckDQ9.6cbr2\/5tlcS_WqQe9ZNzzWYa2\/NPz\/UEycOqSO0R3lNJjFY_3rNgTHMtzl";
+          s.async = true;
+          s.referrerPolicy = 'no-referrer-when-downgrade';
+          l.parentNode.insertBefore(s, l);
+          })({})
+          </script>
+          HTMLEOF
+
+          cat > "$RUNNER_TEMP/apply_hilltop.py" <<'PYEOF'
+          import sys
+
+          def rd(p):
+              with open(p, encoding='utf8') as f: return f.read()
+          def wr(p, s):
+              with open(p, 'w', encoding='utf8', newline='') as f: f.write(s)
+
+          build = rd('scripts/build.mjs')
+
+          if 'addHilltop' in build:
+              print("The HilltopAds hook is already in build.mjs. Nothing to patch.")
+              sys.exit(0)
+
+          OLD = r"""function inlineChrome(html) {
+            html = inject(html, 'header', headerHtml);
+            html = inject(html, 'footer', footerHtml);
+            html = inject(html, 'girlgang-popup', popupHtml);
+            return html;
+          }"""
+
+          NEW = r"""// HilltopAds popunder: placed just before </body> on every page that goes
+          // through inlineChrome. The script itself lives in components/hilltopads.html.
+          // Delete that file and rebuild to remove it from the whole site.
+          function addHilltop(html) {
+            if (!fs.existsSync(abs('components/hilltopads.html'))) {
+              return html.replace(/<!--hdp:hilltopads-->[\s\S]*?<!--\/hdp:hilltopads-->\n?/, '');
+            }
+            const snippet = read('components/hilltopads.html').trim();
+            const wrapped = `<!--hdp:hilltopads-->\n${snippet}\n<!--/hdp:hilltopads-->`;
+            const blockRe = /<!--hdp:hilltopads-->[\s\S]*?<!--\/hdp:hilltopads-->/;
+            if (blockRe.test(html)) return html.replace(blockRe, () => wrapped);
+            const i = html.lastIndexOf('</body>');
+            if (i === -1) return html;
+            return html.slice(0, i) + wrapped + '\n' + html.slice(i);
+          }
+
+          function inlineChrome(html) {
+            html = inject(html, 'header', headerHtml);
+            html = inject(html, 'footer', footerHtml);
+            html = inject(html, 'girlgang-popup', popupHtml);
+            html = addHilltop(html);
+            return html;
+          }"""
+
+          # The block above is indented inside this workflow file; strip that indent.
+          import textwrap
+          OLD = textwrap.dedent(OLD)
+          NEW = textwrap.dedent(NEW)
+
+          if OLD not in build:
+              print("ERROR: could not find inlineChrome() in scripts/build.mjs. Nothing changed.")
+              sys.exit(1)
+
+          build = build.replace(OLD, NEW, 1)
+
+          # The homepage builds its own chrome (it does not use inlineChrome), so hook it too.
+          HOME_OLD = "strip if present\n  return html;\n}"
+          HOME_NEW = "strip if present\n  html = addHilltop(html);\n  return html;\n}"
+          if HOME_OLD not in build:
+              print("ERROR: could not find the end of homepage() in scripts/build.mjs. Nothing changed.")
+              sys.exit(1)
+          build = build.replace(HOME_OLD, HOME_NEW, 1)
+
+          wr('scripts/build.mjs', build)
+          print("patched scripts/build.mjs")
+          PYEOF
+          python3 "$RUNNER_TEMP/apply_hilltop.py"
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Save the change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Add HilltopAds popunder script to every page"
+            git push
+          fi
