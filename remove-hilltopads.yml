@@ -1,0 +1,50 @@
+# One-click: removes the HilltopAds popunder script from every page of the site.
+# How to run it: GitHub repo -> Actions tab -> "Remove HilltopAds" -> Run workflow.
+# It deletes components/hilltopads.html, rebuilds every page, checks that no HilltopAds
+# code is left on any page, and only then saves the change. If a check fails, nothing is changed.
+name: Remove HilltopAds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Remove the script and rebuild the site
+        run: |
+          rm -f components/hilltopads.html
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Make sure no HilltopAds code is left on any page
+        run: |
+          if grep -rIil --include='*.html' -e 'hilltopads' -e 'faithfuloccasion' . ; then
+            echo "ERROR: HilltopAds code is still on the pages above. Nothing was saved."
+            exit 1
+          fi
+          echo "Clean: no HilltopAds code on any page."
+
+      - name: Save the change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "Remove HilltopAds popunder script from every page"
+            git push
+          fi
