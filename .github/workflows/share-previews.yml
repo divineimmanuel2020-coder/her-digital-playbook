@@ -1,0 +1,160 @@
+# One-click, ONE FILE: makes every article and tool link show a proper cover-image preview
+# when shared on WhatsApp, Telegram, Instagram, Facebook, X and LinkedIn.
+# Why it was not working well: the preview image was either the huge original PNG or a
+# 700px "auto-format" copy, and no size was declared. Chat apps ignore images that are too
+# big or in the wrong format. This workflow makes the build script serve each cover as a
+# small 1200x630 JPEG (cropped around the main subject) and declare its size and type.
+# New articles get this automatically from now on.
+# How to run it: upload this file to .github/workflows/ -> Actions tab -> "Share previews"
+# -> Run workflow.
+# It edits only scripts/build.mjs and scripts/check.mjs, then rebuilds the article and tool pages. If any check
+# fails, nothing is saved. Running it twice is safe.
+name: Share previews
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ACTOR: ${{ github.actor }}
+  ACTOR_ID: ${{ github.actor_id }}
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Patch the build and check scripts
+        run: |
+          cat > "$RUNNER_TEMP/patch_share.py" <<'PYEOF'
+          import sys
+
+
+          def read(path):
+              with open(path, encoding='utf8', newline='') as f:
+                  return f.read()
+
+
+          def write(path, text):
+              with open(path, 'w', encoding='utf8', newline='') as f:
+                  f.write(text)
+
+
+          def must_replace_once(s, old, new, label):
+              if s.count(old) != 1:
+                  sys.exit(f'Could not find {label}. Nothing was changed.')
+              return s.replace(old, new, 1)
+
+
+          # Social previews (WhatsApp, Telegram, Facebook, Instagram, X, LinkedIn) want a small
+          # JPEG at about 1200x630. Cloudinary makes one on the fly from the same cover image:
+          # cropped to 1.91:1 around the main subject, compressed, delivered as .jpg.
+          HELPER = r'''// Social preview image: a 1200x630 JPEG made by Cloudinary from the cover image.
+          // (The same rule lives in scripts/check.mjs, keep the two in step.)
+          function socialImageUrl(url) {
+            if (!url || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
+            const m = url.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?:[^/]+\/)*?(v\d+\/[^/]+?)(?:\.[A-Za-z0-9]+)?$/);
+            if (!m) return url;
+            return `${m[1]}c_fill,g_auto,w_1200,h_630,q_auto:eco/${m[2]}.jpg`;
+          }
+
+          '''
+
+          # ---------------- scripts/build.mjs
+          B = 'scripts/build.mjs'
+          s = read(B)
+          if 'function socialImageUrl(' in s:
+              print(f'{B}: already patched, skipped')
+          else:
+              s = must_replace_once(s, 'function articlePage(item) {', HELPER + 'function articlePage(item) {', 'articlePage() in scripts/build.mjs')
+              s = must_replace_once(
+                  s,
+                  "  const shareImage = item.ogImage || item.image; // exact absolute https URL, used for social previews\n",
+                  "  const rawShareImage = item.ogImage || item.image; // absolute https URL, used for social previews\n"
+                  "  const shareImage = socialImageUrl(rawShareImage);\n"
+                  "  const shareIsSized = shareImage !== rawShareImage;\n",
+                  'the shareImage line in scripts/build.mjs')
+              s = must_replace_once(
+                  s,
+                  '<meta property="og:image" content="${esc(shareImage)}">\n',
+                  '<meta property="og:image" content="${esc(shareImage)}">${shareIsSized ? `\n'
+                  '<meta property="og:image:secure_url" content="${esc(shareImage)}">\n'
+                  '<meta property="og:image:type" content="image/jpeg">\n'
+                  '<meta property="og:image:width" content="1200">\n'
+                  '<meta property="og:image:height" content="630">` : \'\'}\n',
+                  'the og:image tag in scripts/build.mjs')
+              write(B, s)
+              print(f'{B}: patched')
+
+          # ---------------- scripts/check.mjs (the site check must expect the same image)
+          C = 'scripts/check.mjs'
+          c = read(C)
+          if 'function socialImageUrl(' in c:
+              print(f'{C}: already patched, skipped')
+          else:
+              c = must_replace_once(c, 'for (const item of ALL_ITEMS) {\n  const rel = itemRelPath(item);',
+                                    HELPER + 'for (const item of ALL_ITEMS) {\n  const rel = itemRelPath(item);',
+                                    'the article loop in scripts/check.mjs')
+              c = must_replace_once(c, '  const shareImg = item.ogImage || item.image;\n',
+                                    '  const shareImg = socialImageUrl(item.ogImage || item.image);\n',
+                                    'the shareImg line in scripts/check.mjs')
+              write(C, c)
+              print(f'{C}: patched')
+          PYEOF
+          python3 "$RUNNER_TEMP/patch_share.py"
+
+      - name: Rebuild and check the site
+        run: |
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Make sure every cover preview is right
+        run: |
+          total=0; bad=0
+          for f in blog/*.html tools/*.html; do
+            total=$((total+1))
+            ok=1
+            grep -q '<meta property="og:image" content="https://res.cloudinary.com/[^"]*c_fill,g_auto,w_1200,h_630,q_auto:eco/v[0-9]*/[^"]*\.jpg">' "$f" || ok=0
+            grep -q '<meta property="og:image:width" content="1200">' "$f" || ok=0
+            grep -q '<meta property="og:image:height" content="630">' "$f" || ok=0
+            grep -q '<meta name="twitter:image" content="https://res.cloudinary.com/[^"]*w_1200,h_630' "$f" || ok=0
+            if [ "$ok" = 0 ]; then echo "BAD: $f"; bad=$((bad+1)); fi
+          done
+          echo "$total pages checked, $bad without a correct preview image."
+          [ "$bad" = 0 ] || { echo "ERROR: see the pages marked BAD above. Nothing was saved."; exit 1; }
+          if grep -rIil --include='*.html' -e 'hilltopads' -e 'faithfuloccasion' . ; then
+            echo "ERROR: HilltopAds code was found on the pages above. Nothing was saved."
+            exit 1
+          fi
+
+      - name: Make sure nothing unexpected changed
+        run: |
+          git status --porcelain | sed 's/^...//' > "$RUNNER_TEMP/changed.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed"
+          if grep -vE '^(scripts/(build|check)\.mjs|blog/[a-z0-9-]+\.html|tools/[a-z0-9-]+\.html)$' "$RUNNER_TEMP/changed.txt"; then
+            echo "ERROR: the files listed above changed but were not expected to. Nothing was saved."
+            exit 1
+          fi
+          echo "Only the build and check scripts and the article/tool pages changed."
+
+      - name: Save the change under your own GitHub name
+        run: |
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit. Share previews were already set up."
+          else
+            git commit -m "Share previews: serve each cover as a 1200x630 JPEG for WhatsApp, Telegram, Facebook and more"
+            git push
+          fi
