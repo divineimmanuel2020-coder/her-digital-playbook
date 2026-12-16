@@ -6,6 +6,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/the-email-marketing-blueprint.html",
+      "destination": "/the-email-marketing-blueprint",
+      "permanent": true
+    },
+    {
+      "source": "/blog/affiliate-marketing-for-beginners.html",
+      "destination": "/affiliate-marketing-for-beginners",
+      "permanent": true
+    },
+    {
       "source": "/blog/how-to-make-a-living-online-without-showing-your-face.html",
       "destination": "/how-to-make-a-living-online-without-showing-your-face",
       "permanent": true
@@ -89,6 +99,30 @@
         }
       ],
       "destination": "/blog/soft-girl-youtube-creator.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "the-email-marketing-blueprint"
+        }
+      ],
+      "destination": "/the-email-marketing-blueprint",
+      "permanent": true
+    },
+    {
+      "source": "/pages/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "affiliate-marketing-for-beginners"
+        }
+      ],
+      "destination": "/affiliate-marketing-for-beginners",
       "permanent": true
     },
     {
@@ -494,6 +528,14 @@
     {
       "source": "/join-our-girl-gang",
       "destination": "/join-our-girl-gang.html"
+    },
+    {
+      "source": "/the-email-marketing-blueprint",
+      "destination": "/blog/the-email-marketing-blueprint.html"
+    },
+    {
+      "source": "/affiliate-marketing-for-beginners",
+      "destination": "/blog/affiliate-marketing-for-beginners.html"
     },
     {
       "source": "/how-to-make-a-living-online-without-showing-your-face",
