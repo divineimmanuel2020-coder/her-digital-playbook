@@ -68,6 +68,15 @@ function resolveExisting(href) {
 
 const rows = [];
 
+// Social preview image: a 1200x630 JPEG made by Cloudinary from the cover image.
+// (The same rule lives in scripts/check.mjs, keep the two in step.)
+function socialImageUrl(url) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
+  const m = url.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?:[^/]+\/)*?(v\d+\/[^/]+?)(?:\.[A-Za-z0-9]+)?$/);
+  if (!m) return url;
+  return `${m[1]}c_fill,g_auto,w_1200,h_630,q_auto:eco/${m[2]}.jpg`;
+}
+
 for (const item of ALL_ITEMS) {
   const rel = itemRelPath(item);
   const where = rel;
@@ -80,7 +89,7 @@ for (const item of ALL_ITEMS) {
   if (!/<title>[^<]+<\/title>/.test(html)) fail(where, 'missing <title>');
   if (!/<meta name="description" content="[^"]+">/.test(html)) fail(where, 'missing meta description');
   if (!html.includes(`<link rel="canonical" href="${SITE_URL}${itemPath(item)}">`)) fail(where, 'canonical is not self-referencing');
-  const shareImg = item.ogImage || item.image;
+  const shareImg = socialImageUrl(item.ogImage || item.image);
   if (!html.includes(`<meta property="og:image" content="${shareImg}">`)) fail(where, 'og:image is not the item cover image');
   if (!html.includes(`<meta name="twitter:image" content="${shareImg}">`)) fail(where, 'twitter:image is not the item cover image');
   if (!/^https:\/\//.test(shareImg)) fail(where, 'share image is not an absolute https URL');

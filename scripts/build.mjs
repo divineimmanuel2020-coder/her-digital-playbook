@@ -165,6 +165,15 @@ const jsonForScript = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 
 /* ---------- /blog/<id>.html and /tools/<id>.html ---------- */
 
+// Social preview image: a 1200x630 JPEG made by Cloudinary from the cover image.
+// (The same rule lives in scripts/check.mjs, keep the two in step.)
+function socialImageUrl(url) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
+  const m = url.match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?:[^/]+\/)*?(v\d+\/[^/]+?)(?:\.[A-Za-z0-9]+)?$/);
+  if (!m) return url;
+  return `${m[1]}c_fill,g_auto,w_1200,h_630,q_auto:eco/${m[2]}.jpg`;
+}
+
 function articlePage(item) {
   const isTool = item.type === 'tool';
   const canonical = `${SITE_URL}${itemPath(item)}`;
@@ -174,7 +183,9 @@ function articlePage(item) {
   // Clean-URL pages (/<slug>) are not inside a folder, so their assets must be
   // root-absolute; the folder pages (/blog/<id>.html) keep the relative "../".
   const up = item.cleanUrl ? '/' : '../';
-  const shareImage = item.ogImage || item.image; // exact absolute https URL, used for social previews
+  const rawShareImage = item.ogImage || item.image; // absolute https URL, used for social previews
+  const shareImage = socialImageUrl(rawShareImage);
+  const shareIsSized = shareImage !== rawShareImage;
   const imageAlt = item.imageAlt || item.title;
 
   const crumbs = [
@@ -229,7 +240,11 @@ ${GA}
 <meta property="og:type" content="${isTool ? 'website' : 'article'}">
 <meta property="og:title" content="${esc(item.title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${esc(shareImage)}">
+<meta property="og:image" content="${esc(shareImage)}">${shareIsSized ? `
+<meta property="og:image:secure_url" content="${esc(shareImage)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ''}
 <meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta property="og:url" content="${canonical}">
 <meta name="twitter:card" content="summary_large_image">
