@@ -1,0 +1,208 @@
+# One-click: replaces the empty pink space at the top of the About, Contact, Privacy and
+# Terms pages with a compact, on-brand header: a pink handwritten label, the page title,
+# a gold-and-heart divider, and (on Privacy) a "last updated" pill. No images.
+# The styling is added to css/style.css inside a marked block and only affects these four
+# pages, so the 404 page, articles and tools do not change.
+# How to run it: GitHub repo -> Actions tab -> "Trust pages header" -> Run workflow.
+# It edits the pages and the stylesheet, rebuilds, checks, then saves the change under your
+# own GitHub name so Vercel deploys it. If any check fails, nothing is saved.
+# Running it twice is safe.
+name: Trust pages header
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ACTOR: ${{ github.actor }}
+  ACTOR_ID: ${{ github.actor_id }}
+
+jobs:
+  header:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply the new header and styles
+        run: |
+          cat > "$RUNNER_TEMP/trust_header.py" <<'PYEOF'
+          import os, re, sys
+
+          def hero(label, title, extra=''):
+              return (
+                  '<section class="page-hero page-hero--trust">\n'
+                  '  <div class="container">\n'
+                  f'    <span class="ph-eyebrow">{label}</span>\n'
+                  f'    <h1>{title}</h1>\n'
+                  '    <div class="ph-divider" aria-hidden="true"><span>♡</span></div>\n'
+                  f'{extra}'
+                  '  </div>\n'
+                  '</section>')
+
+          NEW = {
+              'about':   hero('Who we are', 'About Her Digital Playbook'),
+              'contact': hero('Get in touch', 'Contact'),
+              'privacy': hero('Your data, your choice', 'Privacy Policy',
+                              '    <span class="ph-meta">Last updated: November 5, 2026</span>\n'),
+              'terms':   hero('Using this site', 'Terms of Use'),
+          }
+
+          CSS_START = '/* hdp:trust-hero */'
+          CSS_END = '/* /hdp:trust-hero */'
+          CSS = CSS_START + r'''
+          .page-hero.page-hero--trust {
+              padding: calc(var(--header-height) + 2.25rem) 0 2.75rem;
+              background:
+                  radial-gradient(circle at 12% 18%, rgba(227, 195, 126, 0.26), transparent 42%),
+                  radial-gradient(circle at 88% 8%, rgba(236, 92, 130, 0.16), transparent 46%),
+                  var(--gradient-hero);
+              border-bottom: 1px solid var(--color-border-light);
+          }
+
+          .page-hero--trust .ph-eyebrow {
+              display: block;
+              font-family: var(--font-script);
+              font-size: 1.85rem;
+              line-height: 1;
+              color: var(--color-accent);
+              margin-bottom: 0.4rem;
+          }
+
+          .page-hero--trust h1 {
+              font-size: clamp(2.1rem, 8vw, 3.3rem);
+              line-height: 1.12;
+              letter-spacing: -0.01em;
+              margin: 0 auto;
+              max-width: 16em;
+          }
+
+          .page-hero--trust .ph-divider {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.8rem;
+              max-width: 230px;
+              margin: 1.15rem auto 0;
+              color: var(--color-gold-dark);
+          }
+
+          .page-hero--trust .ph-divider::before,
+          .page-hero--trust .ph-divider::after {
+              content: "";
+              flex: 1;
+              height: 1px;
+          }
+
+          .page-hero--trust .ph-divider::before {
+              background: linear-gradient(90deg, transparent, var(--color-gold-light));
+          }
+
+          .page-hero--trust .ph-divider::after {
+              background: linear-gradient(270deg, transparent, var(--color-gold-light));
+          }
+
+          .page-hero--trust .ph-divider span {
+              font-size: 1rem;
+              line-height: 1;
+              color: var(--color-accent);
+          }
+
+          .page-hero--trust .ph-meta {
+              display: inline-block;
+              margin-top: 1.1rem;
+              padding: 0.4rem 1rem;
+              border-radius: var(--radius-pill);
+              background: rgba(255, 255, 255, 0.78);
+              border: 1px solid var(--color-border-medium);
+              font-size: 0.85rem;
+              color: var(--color-text-secondary);
+          }
+          ''' + CSS_END + '\n'
+
+          # --- safety checks
+          for need in ['css/style.css'] + [f'pages/{n}.html' for n in NEW]:
+              if not os.path.exists(need):
+                  sys.exit(f'{need} is missing. This does not look like the site folder. Nothing changed.')
+
+          # --- pages
+          for name, block in NEW.items():
+              path = f'pages/{name}.html'
+              with open(path, encoding='utf8', newline='') as f:
+                  s = f.read()
+              found = re.findall(r'<section class="page-hero[^"]*">[\s\S]*?</section>', s)
+              if len(found) != 1:
+                  sys.exit(f'{path}: expected exactly one page-hero section, found {len(found)}. Nothing changed.')
+              if found[0] == block:
+                  print(f'{path}: already up to date')
+                  continue
+              with open(path, 'w', encoding='utf8', newline='') as f:
+                  f.write(s.replace(found[0], block, 1))
+              print(f'{path}: new header applied')
+
+          # --- stylesheet (add the block, or refresh it if already there)
+          with open('css/style.css', encoding='utf8', newline='') as f:
+              css = f.read()
+          pat = re.compile(re.escape(CSS_START) + r'[\s\S]*?' + re.escape(CSS_END) + r'\n?')
+          if pat.search(css):
+              new_css = pat.sub(lambda m: CSS, css, count=1)
+          else:
+              new_css = css.rstrip('\n') + '\n\n' + CSS
+          if new_css != css:
+              with open('css/style.css', 'w', encoding='utf8', newline='') as f:
+                  f.write(new_css)
+              print('css/style.css: header styles added')
+          else:
+              print('css/style.css: already up to date')
+          PYEOF
+          python3 "$RUNNER_TEMP/trust_header.py"
+
+      - name: Rebuild and check the site
+        run: |
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Make sure the result is right
+        run: |
+          for f in about contact privacy terms; do
+            if ! grep -q 'class="page-hero page-hero--trust"' "pages/$f.html"; then
+              echo "ERROR: pages/$f.html does not have the new header. Nothing was saved."
+              exit 1
+            fi
+            if sed -n '/<section class="page-hero/,/<\/section>/p' "pages/$f.html" | grep -q '<img'; then
+              echo "ERROR: pages/$f.html has an image in the header. Nothing was saved."
+              exit 1
+            fi
+          done
+          if [ "$(grep -c '^/\* hdp:trust-hero \*/$' css/style.css)" != "1" ]; then
+            echo "ERROR: the header styles are missing or duplicated in css/style.css. Nothing was saved."
+            exit 1
+          fi
+          if grep -rIil --include='*.html' -e 'hilltopads' -e 'faithfuloccasion' . ; then
+            echo "ERROR: HilltopAds code was found on the pages above. Nothing was saved."
+            exit 1
+          fi
+          echo "Good: four pages have the new header, styles are in place, no HilltopAds code."
+
+      - name: Stamp README so there is always something new to deploy
+        run: |
+          touch README.md
+          grep -v '^<!-- last-deploy:' README.md > "$RUNNER_TEMP/readme.tmp" || true
+          cp "$RUNNER_TEMP/readme.tmp" README.md
+          echo "<!-- last-deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ) -->" >> README.md
+
+      - name: Save the change under your own GitHub name
+        run: |
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+          git add -A
+          git commit -m "New compact header for About, Contact, Privacy and Terms"
+          git push
