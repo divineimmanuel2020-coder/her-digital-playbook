@@ -1,0 +1,92 @@
+# One-click, ONE FILE: changes the cover image of the article "Leaving Broke, Not Broken"
+# to the new image, rebuilds the site, checks it, and saves the change under YOUR GitHub name.
+# How to run it: upload this file to .github/workflows/ -> Actions tab -> "Update Leaving Broke cover"
+# -> Run workflow.
+# If any check fails, nothing is saved. Running it twice is safe.
+# After it has run you can delete this file (and add-leaving-broke-not-broken.yml too).
+name: Update Leaving Broke cover
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ACTOR: ${{ github.actor }}
+  ACTOR_ID: ${{ github.actor_id }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Swap the cover image in data/store.js
+        run: |
+          cat > "$RUNNER_TEMP/swap.py" <<'PYEOF'
+          import re, sys
+
+          NEW = 'https://res.cloudinary.com/s9jk4ddk/image/upload/v1797545818/file_00000000c4248210aa99f2c374a9cbb5_ziyg2x.png'
+          STORE = 'data/store.js'
+
+          with open(STORE, encoding='utf8', newline='') as f:
+              s = f.read()
+
+          start = s.find("id: 'leaving-broke-not-broken',")
+          if start < 0:
+              sys.exit('The article leaving-broke-not-broken is not in data/store.js. Nothing changed.')
+          m = re.compile(r"    image: '([^']*)',\n").search(s, start)
+          if not m or m.start() - start > 3000:
+              sys.exit('Could not find the image line of the article. Nothing changed.')
+          if m.group(1) == NEW:
+              print('The cover is already the new image. Nothing to change.')
+          else:
+              s = s[:m.start()] + f"    image: '{NEW}',\n" + s[m.end():]
+              with open(STORE, 'w', encoding='utf8', newline='') as f:
+                  f.write(s)
+              print('Cover image updated.')
+          PYEOF
+          python3 "$RUNNER_TEMP/swap.py"
+
+      - name: Rebuild and check the site
+        run: |
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Make sure the new cover is used
+        run: |
+          f=blog/leaving-broke-not-broken.html
+          [ -f "$f" ] || { echo "ERROR: $f is missing. Nothing was saved."; exit 1; }
+          grep -q 'v1797545818' "$f" || { echo "ERROR: the new cover is not in $f. Nothing was saved."; exit 1; }
+          if grep -q 'v1797526605' "$f"; then echo "ERROR: the old cover is still in $f. Nothing was saved."; exit 1; fi
+          echo "OK: new cover is in place."
+
+      - name: Make sure nothing unexpected changed
+        run: |
+          git status --porcelain | sed 's/^...//' > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          if grep -vE '^(blog/leaving-broke-not-broken\.html|data/store\.js|index\.html|pages/article\.html|sitemap\.xml|vercel\.json)$' "$RUNNER_TEMP/changed.txt"; then
+            echo "ERROR: the files listed above changed but were not expected to. Nothing was saved."
+            exit 1
+          fi
+          echo "Only the expected files changed."
+
+      - name: Save the change under your own GitHub name
+        run: |
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit. The new cover was already live."
+          else
+            git commit -m "Update cover image for Leaving Broke, Not Broken"
+            git push
+          fi
