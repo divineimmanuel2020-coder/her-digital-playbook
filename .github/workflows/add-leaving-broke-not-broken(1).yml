@@ -1,0 +1,263 @@
+# One-click workflow for Her Digital PlayBook.
+# Upload this single file to .github/workflows/ in the her-digital-playbook repository.
+# Then open Actions -> "Add Leaving Broke, Not Broken" -> Run workflow.
+# It updates data/store.js, rebuilds the article, homepage, sitemap and redirects,
+# runs the site's crawler checks, then commits and pushes the result.
+# Safe to run again: an article with this ID is skipped.
+# This is a blog feature article based on the supplied book brief and cover,
+# not the full 17,000–18,000-word book manuscript.
+
+name: Add Leaving Broke, Not Broken
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Unpack the article
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/article.b64" <<'B64EOF'
+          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
+          AA==
+          B64EOF
+          base64 -d "$RUNNER_TEMP/article.b64" | gunzip > "$RUNNER_TEMP/article.json"
+          python3 -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/article.json',encoding='utf8')); print('Prepared:', d[0]['title'], '-', len(d[0]['content'].split()), 'words')"
+
+      - name: Add the article to data/store.js
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/apply_article.py" <<'PYEOF'
+          import json, os, sys
+
+          store_path = "data/store.js"
+          article_path = os.path.join(os.environ["RUNNER_TEMP"], "article.json")
+          if not os.path.isfile(store_path):
+              sys.exit("data/store.js is missing. Nothing was changed.")
+
+          with open(store_path, encoding="utf-8", newline="") as f:
+              store = f.read()
+
+          anchor = "const NEWEST_ARTICLES = [\n"
+          if store.count(anchor) != 1:
+              sys.exit("Could not find the NEWEST_ARTICLES insertion point. Nothing was changed.")
+
+          with open(article_path, encoding="utf-8") as f:
+              articles = json.load(f)
+
+          def js_string(value):
+              return "'" + value.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ") + "'"
+
+          def make_block(item):
+              body = item["content"]
+              if "`" in body or "${" in body or "\\" in body:
+                  sys.exit("Article text is unsafe for the site's template literal. Nothing was changed.")
+              related = ", ".join(json.dumps(x) for x in item["related"])
+              lines = [
+                  "  {",
+                  f"    id: {js_string(item['id'])},",
+                  "    type: 'article',",
+                  "    cleanUrl: true,",
+                  "    editorial: true,",
+                  f"    category: {js_string(item['category'])},",
+                  f"    title: {js_string(item['title'])},",
+                  f"    excerpt: {js_string(item['excerpt'])},",
+                  f"    metaDescription: {js_string(item['metaDescription'])},",
+                  f"    readTime: {js_string(item['readTime'])},",
+                  f"    date: {js_string(item['date'])},",
+                  f"    image: {js_string(item['image'])},",
+                  f"    imageAlt: {js_string(item['imageAlt'])},",
+                  f"    related: [{related}],",
+                  "    content: `" + body + "`,",
+                  "  },",
+                  ""
+              ]
+              return "\n".join(lines)
+
+          changed = False
+          for item in articles:
+              marker = "id: '" + item["id"] + "',"
+              if marker in store:
+                  print(item["id"] + ": already exists; skipped")
+                  continue
+              store = store.replace(anchor, anchor + make_block(item), 1)
+              changed = True
+              print(item["id"] + ": added (" + str(len(item["content"].split())) + " words)")
+
+          if changed:
+              with open(store_path, "w", encoding="utf-8", newline="") as f:
+                  f.write(store)
+          PYEOF
+          python3 "$RUNNER_TEMP/apply_article.py"
+
+      - name: Rebuild and validate the website
+        run: |
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Verify the new article is ready
+        shell: bash
+        run: |
+          id="leaving-broke-not-broken"
+          page="blog/$id.html"
+          test -f "$page" || { echo "ERROR: generated article is missing."; exit 1; }
+          grep -q 'Leaving Broke, Not Broken' "$page" || { echo "ERROR: title missing."; exit 1; }
+          grep -qF 'rel="canonical" href="https://herdigitalplaybook.com/'"$id"'"' "$page" || { echo "ERROR: canonical URL is incorrect."; exit 1; }
+          grep -qF '<loc>https://herdigitalplaybook.com/'"$id"'</loc>' sitemap.xml || { echo "ERROR: sitemap entry missing."; exit 1; }
+          grep -qF 'href="/'"$id"'"' index.html || { echo "ERROR: homepage card missing."; exit 1; }
+          grep -qF 'file_00000000e5988210b27978903aa7dccb_dissi5.png' "$page" || { echo "ERROR: supplied cover image missing."; exit 1; }
+          echo "Ready: https://herdigitalplaybook.com/$id"
+
+      - name: Confirm only expected website files changed
+        shell: bash
+        run: |
+          git status --porcelain | sed 's/^...//' > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          if grep -vE '^(blog/leaving-broke-not-broken\.html|data/store\.js|index\.html|pages/article\.html|sitemap\.xml|vercel\.json)$' "$RUNNER_TEMP/changed.txt"; then
+            echo "ERROR: unexpected files changed. Nothing will be committed."
+            exit 1
+          fi
+
+      - name: Commit and push the website update
+        shell: bash
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit; article may already be present."
+          else
+            git commit -m "Add Leaving Broke, Not Broken article"
+            git push
+          fi
