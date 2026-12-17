@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/leaving-broke-not-broken.html",
+      "destination": "/leaving-broke-not-broken",
+      "permanent": true
+    },
+    {
       "source": "/blog/the-email-marketing-blueprint.html",
       "destination": "/the-email-marketing-blueprint",
       "permanent": true
@@ -99,6 +104,18 @@
         }
       ],
       "destination": "/blog/soft-girl-youtube-creator.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/article.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "leaving-broke-not-broken"
+        }
+      ],
+      "destination": "/leaving-broke-not-broken",
       "permanent": true
     },
     {
@@ -528,6 +545,10 @@
     {
       "source": "/join-our-girl-gang",
       "destination": "/join-our-girl-gang.html"
+    },
+    {
+      "source": "/leaving-broke-not-broken",
+      "destination": "/blog/leaving-broke-not-broken.html"
     },
     {
       "source": "/the-email-marketing-blueprint",

@@ -4246,6 +4246,271 @@ I am rooting for you, babe. Begin tonight, go gently and keep going.
 
 const NEWEST_ARTICLES = [
   {
+    id: 'leaving-broke-not-broken',
+    type: 'article',
+    cleanUrl: true,
+    editorial: true,
+    category: 'Money',
+    title: 'Leaving Broke, Not Broken: A Woman\'s Guide to Preparing for Financial Independence and Starting Again',
+    excerpt: 'Knowing you need to leave a harmful marriage is one thing. Working out how to afford life afterwards is another. This practical guide explores financial control, income options, safety planning, housing, children and a flexible six-month preparation framework.',
+    metaDescription: 'A practical guide for women who feel financially trapped in a toxic or abusive marriage. Learn how to assess your finances, explore income, plan for safety, housing and children, and prepare for greater independence.',
+    readTime: '18 min read',
+    date: '2026-12-17',
+    image: 'https://res.cloudinary.com/s9jk4ddk/image/upload/v1797526605/file_00000000e5988210b27978903aa7dccb_dissi5.png',
+    imageAlt: 'Leaving Broke, Not Broken — a woman\'s guide to preparing for financial independence and starting again',
+    related: ["first-2000-online", "how-to-get-your-first-freelance-client", "personal-branding-for-beginners", "personal-budget-planner"],
+    content: `There is a particular kind of fear that can keep a woman in a marriage long after she has started to understand that the relationship is harming her. It is not always the fear of being alone. Sometimes it is the very practical question that arrives when the house is quiet: **If I leave, where will I sleep, what will I eat, and how will I pay for the life that comes next?**
+
+Perhaps you have no personal savings. Perhaps you have been out of paid work for years. Perhaps your partner controls the household money or has made it difficult for you to keep a job. Maybe you have children, debts, health needs or no family nearby. You may be frightened that leaving will mean losing your home and the little financial security you have.
+
+If any of this sounds familiar, this guide is for you.
+
+**Leaving Broke, Not Broken** is built around one important idea: your current financial position does not define your worth, and it does not tell the whole story of what may be possible next. You deserve safety, dignity and the opportunity to make informed decisions about your future.
+
+This is not a promise that every woman can leave in six months, or that starting again will be simple. It is a practical starting point for understanding your circumstances, exploring resources, preparing financially where possible and finding support. If you are in immediate danger, do not wait for a financial plan or a six-month timeline. Seek emergency help and a safer place as soon as you can.
+
+## First, understand what is happening
+
+A difficult marriage and an abusive relationship are not automatically the same thing. Every relationship has disagreements, disappointment and periods of stress. What deserves particular attention is a repeated pattern of behaviour that intimidates, humiliates, isolates, controls or harms you.
+
+Harmful patterns can include insults and humiliation, threats, intimidation, monitoring, isolation from friends or family, sexual coercion, physical violence, and controlling access to money or work. Some behaviour is presented as concern: a partner may say they are protecting you while making decisions for you, restricting your movements or preventing you from having independent relationships.
+
+Look at the pattern, not only the apology afterwards. A kind day does not erase a repeated pattern of fear or control. You do not have to use a particular label before you are allowed to take your feelings and safety seriously.
+
+### Financial abuse is real
+
+Financial abuse is behaviour that uses money, work or access to economic resources to control another person. It can take many forms:
+
+- You are not allowed to work, study or apply for jobs.
+- Your earnings are taken, monitored or controlled without your agreement.
+- You are given no access to money for basic needs, or every small expense is used to humiliate you.
+- You are kept unaware of important household finances or debts that affect you.
+- You are pressured to borrow money, sign documents or take on debt.
+- Your partner damages your employment, business or ability to earn.
+- You are prevented from accessing identification or financial information you need.
+
+Not every disagreement about spending is financial abuse. The important questions are whether you have meaningful choice, whether the rules are mutual, and whether money is being used to frighten, punish, restrict or control you.
+
+## Why leaving can feel impossible
+
+Women remain in harmful relationships for many reasons, and those reasons are often practical as well as emotional. Financial dependence can make leaving feel like stepping off a cliff. A woman may fear homelessness, losing access to her children, being unable to afford childcare, being judged by relatives, or facing retaliation.
+
+There may also be grief and attachment. You may remember the person your partner was at the beginning, hope that things will change, or feel responsible for keeping the family together. You may have been told repeatedly that you cannot manage alone. Over time, that message can become difficult to separate from your own beliefs.
+
+None of these feelings makes you weak. Leaving is not a simple test of courage. It can involve safety, housing, income, legal questions, children, health and community support. You are allowed to take those realities seriously.
+
+Try replacing the question, "Why haven't I left yet?" with a more useful one: **"What would need to change for me to have safer choices?"** That question makes room for planning instead of blame.
+
+## Start with a clear picture of your situation
+
+Before setting a savings target or applying for jobs, take stock of what you are working with. If it is safe to do so, write down:
+
+1. Your current income, including wages, benefits, business income or reliable support.
+2. Your essential monthly expenses.
+3. Debts or financial commitments that may involve you.
+4. Whether you can access your own identification and important records.
+5. Your employment history, qualifications, skills and available time.
+6. Your children's needs, if you are a parent.
+7. Possible temporary accommodation and people or organisations you trust.
+8. Any health, accessibility or safety needs that affect your options.
+
+Do not put this information somewhere a controlling partner can find it if that could increase risk. If your devices or accounts may be monitored, consider seeking specialist advice about a safer way to communicate and store information. Do not assume that private browsing, deleting messages or changing a password makes a monitored device safe.
+
+### Make a realistic survival budget
+
+A survival budget is not your dream lifestyle budget. It is an estimate of the essentials you would need to cover in a particular place and situation.
+
+| Expense | Questions to answer |
+|---|---|
+| Accommodation | Is there a safe temporary place? What deposit, rent or contribution may be required? |
+| Food and water | What is a realistic weekly amount for you and any children? |
+| Transport | How would you travel to work, school, appointments or support services? |
+| Communication | What phone, data or internet access do you need? |
+| Healthcare | Are there medicines, appointments or health costs to plan for? |
+| Children | What are the likely costs for childcare, school, clothing and daily needs? |
+| Legal support | Do you need advice about separation, housing, property, custody or protection? |
+| Moving and essentials | What basic belongings or setup costs would be necessary? |
+
+Use local prices rather than copying someone else's budget from another country. Rent, transport, childcare, healthcare and legal costs vary enormously by location. If you do not know the numbers, research them discreetly and record a low, likely and high estimate.
+
+Separate **immediate survival costs** from a longer-term emergency fund. You may not be able to save several months of expenses before you need to act. A smaller amount can still help with transport, food or communication, but money is only one part of safety. A woman facing immediate danger should not delay seeking help because she has not reached a savings target.
+
+## How to begin building income when you have little or no money
+
+When you have no savings, advice to "start a business" can sound unrealistic. A business may require stock, equipment, registration, delivery costs or advertising. If your resources are limited, begin by investigating options that use skills, time and tools you already have.
+
+There is no guaranteed quick income. Remote work and online freelancing can be competitive, payment access differs by country, and some opportunities are scams. Treat every opportunity as something to verify before you spend money or share sensitive information.
+
+### Look for paid work using skills you already have
+
+List tasks you have done at home, in a previous job, at school, in a community group or for a small business. Examples include organising appointments, keeping records, writing clearly, caring for children, cooking, tutoring, handling customer questions, managing stock or coordinating events.
+
+These experiences may translate into roles such as administrative assistant, receptionist, customer support representative, sales assistant, tutor, care worker, bookkeeper's assistant or operations support. Requirements depend on the employer and local rules.
+
+Prepare a simple CV that focuses on what you can do. If you have a gap in employment, you do not need to invent work history. You can describe relevant skills honestly and explain your availability. Apply through employers' official career pages or reputable job boards, and verify the identity of anyone offering work.
+
+### Explore freelancing and service work
+
+Freelancing means offering a defined service to a client for an agreed fee. Beginner-friendly services may include:
+
+- Virtual assistance: scheduling, inbox organisation, research and routine administration.
+- Writing and editing: proofreading, blog drafts, product descriptions or social captions.
+- Social media support: preparing content calendars, writing captions and scheduling posts.
+- Basic design: simple flyers, menus, presentations or social graphics.
+- Tutoring: helping learners with a subject you genuinely understand.
+- Transcription: turning clear audio into written text, where you have the necessary language and listening skills.
+
+Choose one service to test first. Write a simple offer that says who you help, what you do and what the client receives. Create two or three practice samples and label them as samples, not paid client work. Before accepting work, agree in writing on the task, deadline, price, payment terms and number of revisions.
+
+Be cautious if a supposed client asks you to pay a registration fee, buy gift cards, deposit a cheque and send money back, or provide account passwords.
+
+### Consider phone-friendly work, but check the details
+
+A smartphone and internet connection can be enough to begin learning or doing some tasks, including simple design, writing, customer messaging and social media scheduling. A laptop may be necessary for other roles. Check the actual job requirements before investing in equipment.
+
+Do not assume that every online job advertised on social media is genuine. Verify the company independently, look for a real business presence and clear job description, and never pay someone simply to release a promised salary. Be especially careful with jobs that promise unusually high pay for almost no work.
+
+### Build a skill in small, focused steps
+
+Choose a skill based on demand, your interests, your available time and the tools you can access. Use free lessons from reputable learning platforms, libraries, community programmes or official product tutorials. Practise by completing small projects.
+
+A simple learning cycle is:
+
+- Learn one basic concept.
+- Practise it on a small task.
+- Ask for feedback from a trustworthy person.
+- Improve the sample.
+- Record what you can now do.
+- Look for a realistic opportunity to use that skill.
+
+Do not buy an expensive course because someone says it will guarantee employment. Check the instructor, curriculum, independent reviews, refund policy and whether the same foundational information is available free.
+
+## Protect your financial wellbeing as you prepare
+
+If it is safe and lawful in your circumstances, learn how personal banking works where you live. Understand account fees, identification requirements, payment methods, statements and how to contact the provider through official channels.
+
+Make a list of financial accounts, debts and obligations that may legally involve you. Do not sign documents you do not understand. Do not forge documents, access another person's private account without permission, hide jointly owned assets or move money unlawfully. If you are unsure about property, joint accounts, debt or financial rights during separation, seek advice from a qualified local legal professional or legal aid service.
+
+If your partner monitors your spending, phone or accounts, opening or changing an account may itself create risk. A domestic-abuse specialist can help you think through safer options. Do not assume that a new email address, bank account or device is invisible to someone who has access to your information.
+
+## Safety planning matters as much as money
+
+In some abusive relationships, the period around separation can bring increased intimidation or danger. There is no universal safest way to leave. The right plan depends on the behaviour involved, the presence of threats or violence, children, location, available support and other individual factors.
+
+If you believe your partner may retaliate, do not feel obliged to announce your plans, confront them or explain your decision in advance. Consider speaking with a specialist domestic-abuse service or a qualified professional who can help assess your circumstances and develop an individual safety plan.
+
+Depending on your situation, planning may involve identifying a safer place, a trusted person, emergency contacts, transport options, children's needs and access to essential medication. Think carefully about digital safety: shared devices, cloud accounts, family phone plans, location sharing, vehicle systems and account recovery settings may reveal information. Changing settings suddenly can sometimes alert a controlling person, so seek specialist guidance if you suspect monitoring.
+
+If you are in immediate danger, contact local emergency services or go to a safer place if you can. Use verified local services; emergency numbers and legal protections differ by country.
+
+## Documents, children and practical essentials
+
+Where it is safe and lawful, understand which personal documents you may need and how to obtain legitimate copies. These might include identification, passports, children's birth records, education and employment records, medical information, marriage documents and records relevant to shared financial commitments or legal proceedings. If you cannot safely access a document, ask a legal aid provider or relevant issuing authority about lawful replacement procedures. Do not put yourself at risk to retrieve belongings.
+
+If you have children, planning may need to include schooling, childcare, healthcare, transport, housing and emotional support. Reassure them in age-appropriate language without asking them to take sides or carry messages between adults.
+
+Custody, relocation, parental responsibility, child support and access arrangements are governed by local law and depend on individual facts. Seek qualified local legal advice, particularly before moving children across borders or making arrangements where there are safety concerns. If a child is in immediate danger, prioritise safety and seek appropriate emergency or child-protection assistance.
+
+## A flexible six-month preparation framework
+
+Six months can be a useful planning horizon for some women. It is not a deadline, a guarantee or a test of commitment. Some women will need less time; others will need more. Some must seek safety immediately. Adapt the framework to your situation and professional advice.
+
+### Month 1: Clarity and assessment
+
+- Identify patterns that concern you and consider whether you are experiencing control or abuse.
+- Assess immediate safety and identify emergency support.
+- If safe, write down your income, expenses, debts, skills and practical needs.
+- Identify trustworthy people or professional services you could contact.
+- Begin researching local housing and support options without increasing risk.
+
+Progress is not measured by how much you have saved. It may be measured by understanding your situation and identifying safer sources of support.
+
+### Month 2: Financial foundations
+
+- Build a realistic essential-expenses budget using local prices.
+- Review your employment history and transferable skills.
+- Choose one income path to investigate.
+- Research free training and legitimate job or client channels.
+- Seek advice about financial, property or legal questions that affect you.
+
+### Month 3: Income exploration
+
+- Prepare or update your CV.
+- Create honest samples of work if you are pursuing freelancing.
+- Apply for suitable roles or approach potential clients carefully.
+- Practise interviews, client conversations or a service you can offer.
+- Track applications and responses without treating rejection as proof that you cannot succeed.
+
+You may not earn money this month. Learning what employers or clients require is still useful information.
+
+### Month 4: Strengthen practical options
+
+- Review your budget and income progress.
+- Investigate realistic temporary and longer-term housing.
+- Consider childcare, transport, health and school needs.
+- Ask a legal professional about relevant rights and obligations.
+- Review your support network and safety plan with qualified help where possible.
+
+### Month 5: Review readiness and risks
+
+- Revisit your safety plan; circumstances may have changed.
+- Confirm which support services are available and how to reach them.
+- Review documents and lawful ways to obtain missing records.
+- Recalculate immediate and monthly living costs.
+- Identify gaps and decide whether more time or specialist assistance is needed.
+
+Do not interpret this month as an instruction to leave regardless of risk. A plan that looks financially complete may still need professional safety or legal review.
+
+### Month 6: Take the next safest step
+
+For some women, this may mean moving to a safer place. For others, it may mean securing more support, continuing income preparation, obtaining legal advice or revising the timeline. If you are in danger, do not wait for month six.
+
+A successful plan is not the one that follows a calendar perfectly. It is the one that helps you make informed decisions while protecting your safety and wellbeing as much as possible.
+
+## After leaving: the first month is about stability
+
+The first days may feel unfamiliar. You may experience relief and grief at the same time. You may miss familiar routines even if those routines were painful. You may also discover expenses or practical problems you could not predict.
+
+Focus on essentials first: confirm where you and your children will sleep; plan access to food, medication and transport; keep contact with safe, reliable people; follow professional safety and legal guidance; and ask for help with childcare, housing, employment or emotional support where available.
+
+You do not have to rebuild everything in a week. Stability is built through a series of manageable decisions.
+
+## Healing and rebuilding your confidence
+
+Leaving a harmful relationship does not automatically end its emotional effects. You may feel sadness, anger, guilt, confusion, exhaustion or loneliness. You may question your judgement or struggle to trust your own decisions. These responses do not mean you made the wrong choice.
+
+If possible, consider support from a qualified mental health professional or a specialist service experienced in relationship abuse. Reconnect with safe friendships and interests at a pace that feels manageable. Give yourself permission to rest. You do not have to begin dating, start a business or prove your strength to anyone.
+
+As your circumstances settle, set goals that are meaningful to you: stable housing, training, reliable work, debt management, friendships, health or simply a peaceful daily routine. Your next chapter does not have to look impressive to other people. It needs to be safer and more sustainable for you.
+
+## Your personal starting checklist
+
+Use this as a reflection tool, not a test you must pass before seeking help.
+
+- [ ] I have considered whether I am in immediate danger and know how to seek urgent help.
+- [ ] I have identified at least one trustworthy person or professional service, if available.
+- [ ] I have made an initial list of essential monthly expenses.
+- [ ] I have reviewed my skills, work history and possible income options.
+- [ ] I have identified questions that need local legal or financial advice.
+- [ ] I have considered housing, transport, healthcare and children's needs.
+- [ ] I understand that digital monitoring may affect how safely I can plan.
+- [ ] I know that I can change the timeline if my circumstances require it.
+
+## A note for the woman who feels she has nothing
+
+Perhaps you are reading this on a phone that is not entirely private. Perhaps you have no savings, no job and no clear place to go. Perhaps you have been told so often that you cannot manage alone that imagining a different life feels unrealistic.
+
+Please do not mistake your present circumstances for your permanent identity.
+
+You do not have to solve every problem today. You can begin by recognising what is happening, identifying the safest person or service to speak with, understanding your financial position or learning what support exists where you live. A small step is not a small thing when it gives you better information or a safer choice.
+
+And if the next step is not leaving today, that does not make you a failure. You deserve support while you work out what is safest and possible.
+
+**You may be financially broke, but you are not broken. Your circumstances deserve a plan, your safety deserves attention, and your future deserves the chance to be different.**
+
+*This article is educational information, not legal, financial, medical or mental-health advice. It cannot replace personalised safety planning or support from qualified professionals. Laws, services and financial options vary by location. If you are in immediate danger, contact verified local emergency services or a specialist support organisation as soon as it is safe to do so.*`,
+  },
+  {
     id: 'the-email-marketing-blueprint',
     type: 'article',
     cleanUrl: true,
