@@ -4256,7 +4256,7 @@ const NEWEST_ARTICLES = [
     metaDescription: 'A practical guide for women who feel financially trapped in a toxic or abusive marriage. Learn how to assess your finances, explore income, plan for safety, housing and children, and prepare for greater independence.',
     readTime: '18 min read',
     date: '2026-12-17',
-    image: 'https://res.cloudinary.com/s9jk4ddk/image/upload/v1797526605/file_00000000e5988210b27978903aa7dccb_dissi5.png',
+    image: 'https://res.cloudinary.com/s9jk4ddk/image/upload/v1797545818/file_00000000c4248210aa99f2c374a9cbb5_ziyg2x.png',
     imageAlt: 'Leaving Broke, Not Broken — a woman\'s guide to preparing for financial independence and starting again',
     related: ["first-2000-online", "how-to-get-your-first-freelance-client", "personal-branding-for-beginners", "personal-budget-planner"],
     content: `There is a particular kind of fear that can keep a woman in a marriage long after she has started to understand that the relationship is harming her. It is not always the fear of being alone. Sometimes it is the very practical question that arrives when the house is quiet: **If I leave, where will I sleep, what will I eat, and how will I pay for the life that comes next?**
