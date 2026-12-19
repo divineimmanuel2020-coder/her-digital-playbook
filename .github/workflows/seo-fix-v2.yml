@@ -1,0 +1,368 @@
+# One-click, ONE FILE: fixes the three SEO problems found by the site audit on EVERY page:
+#   1. Title too long        -> every article gets a short, unique title (70 characters or less)
+#   2. Alt text missing      -> every image gets descriptive alt text
+#   3. Meta description size -> every page gets a description of 25 to 160 characters
+# It also makes the build automatic: any future article with a long title or description is
+# trimmed safely, and short titles/descriptions are kept in data/seo-overrides.json.
+# How to run it: upload this file to .github/workflows/ -> Actions tab -> "SEO Fix V2 (hand-written titles)"
+# -> Run workflow.
+# The workflow re-scans every page before saving. If anything is still wrong, nothing is saved.
+# Running it twice is safe. After it has run you can delete this file.
+name: SEO Fix V2 (hand-written titles)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ACTOR: ${{ github.actor }}
+  ACTOR_ID: ${{ github.actor_id }}
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Write the SEO titles and descriptions
+        run: |
+          cat > data/seo-overrides.json <<'JSONEOF'
+          {
+           "leaving-broke-not-broken": {
+            "title": "Leaving Broke, Not Broken: Leave a Toxic Marriage",
+            "description": "A practical guide for women leaving a toxic or abusive marriage with little money: spot financial abuse, plan for safety, earn income and rebuild."
+           },
+           "the-email-marketing-blueprint": {
+            "title": "The Email Marketing Blueprint for Beginners",
+            "description": "Learn email marketing from scratch: choose a platform, create a lead magnet, grow your list, write emails people open and turn subscribers into customers."
+           },
+           "affiliate-marketing-for-beginners": {
+            "title": "Affiliate Marketing for Beginners: A Simple Guide",
+            "description": "How affiliate marketing works for beginners: commissions, choosing a niche, finding legitimate programmes, helpful content and avoiding common mistakes."
+           },
+           "how-to-make-a-living-online-without-showing-your-face": {
+            "title": "How to Make a Living Online Without Showing Your Face",
+            "description": "A complete guide to faceless online income: compare realistic business models, choose yours and follow a step-by-step plan to your first earnings."
+           },
+           "remote-online-jobs-that-can-grow-toward-5000-a-month": {
+            "title": "10 Remote Online Jobs That Can Grow Toward $5,000/Month",
+            "description": "Ten remote careers, what the work involves and how specialising can raise your pay, plus where to look, how to apply and how to interview."
+           },
+           "35-semi-passive-income-streams": {
+            "title": "35 Semi-Passive Income Streams: Make Money While You Sleep",
+            "description": "35 semi-passive income models explained honestly, with the work, cost, risk and time behind each one, plus a step-by-step plan to choose and start."
+           },
+           "30-passive-income-ideas-for-beginners": {
+            "title": "30 Passive Income Ideas for Beginners, Ranked",
+            "description": "Thirty beginner passive income ideas ranked by difficulty, cost, time to first income and risk, with a scoring method and a 30-day test."
+           },
+           "build-your-first-3000-month-online-income-system": {
+            "title": "How to Build a $3,000/Month Online Income System",
+            "description": "How a skill becomes a working income system: what $3,000 a month really means after costs, the honest maths and a six-month blueprint to follow."
+           },
+           "how-to-use-chatgpt-and-claude-to-build-income-streams": {
+            "title": "How to Use ChatGPT and Claude to Build Income",
+            "description": "Use ChatGPT and Claude honestly to earn: prompt recipes, a quality-check routine, seven real ways to earn, pricing and where to find your first clients."
+           },
+           "what-to-build-before-quitting-your-9-to-5": {
+            "title": "Want to Quit Your 9–5? What to Build First",
+            "description": "What to put in place before you quit your 9 to 5: your money, contract, first clients and safety net, in a calm, story-led step-by-step plan."
+           },
+           "1000-to-5000-online-income-ladder": {
+            "title": "The $1,000-to-$5,000 Online Income Ladder",
+            "description": "Grow online income in stages from your first $100 to $5,000: what changes at each rung, how to find your bottleneck and when to raise prices."
+           },
+           "21-online-skills-that-can-change-your-income": {
+            "title": "21 Online Skills That Can Change Your Income",
+            "description": "Twenty-one online skills sorted by what they do: selling, building, growing, creating, operating and analysing, with where to find your first clients."
+           },
+           "90-day-plan-to-build-your-first-online-income-stream": {
+            "title": "90-Day Plan to Build Your First Online Income",
+            "description": "A week-by-week 90-day roadmap to your first online income: choose an offer, build samples, find buyers, review your numbers and build a repeatable system."
+           },
+           "best-money-making-skills-2026": {
+            "title": "Best Money-Making Skills to Learn in 2026",
+            "description": "Fifteen money-making skills explained from scratch for 2026, with a quiz to find yours, a 30-day learning plan and where to find your first paying clients."
+           },
+           "profitable-digital-product-business": {
+            "title": "How to Start a Profitable Digital Product Business",
+            "description": "Start and grow a digital product business from zero: validate an idea, build templates and guides, price them, launch and keep customers coming back."
+           },
+           "instagram-pays-too-sis": {
+            "title": "Instagram Pays Too, Sis: Make Money on Instagram",
+            "description": "How to earn on Instagram from scratch: pick a niche, set up your profile, post consistently, pitch brands and earn from services, UGC and affiliate links."
+           },
+           "linkedin-international-opportunity": {
+            "title": "Find International Opportunities on LinkedIn",
+            "description": "Use LinkedIn to find jobs, clients and opportunities abroad: build a profile that works, grow your network, send messages that get replies and apply."
+           },
+           "soft-girl-passive-income": {
+            "title": "The Soft Girl's Guide to Passive Income",
+            "description": "Honest passive income for beginners: what passive really means, the effort curve, eleven models compared, how to build a first version and keep it running."
+           },
+           "build-your-online-empire": {
+            "title": "Build Your Online Empire: Grow One Income Stream",
+            "description": "Turn one online income stream into a real business: choose a core offer, understand your customer, price for profit, build simple systems and find customers."
+           },
+           "budget-like-a-queen": {
+            "title": "Budget Like a Queen: A Beginner's Budgeting Guide",
+            "description": "Budgeting from zero: find your real numbers, pick a style that fits, build a system with guilt-free spending, an emergency fund and a debt plan."
+           },
+           "digital-skills-for-beginners": {
+            "title": "Digital Skills for Beginners: 25 Skills to Learn",
+            "description": "Twenty-five essential digital skills for beginners, from devices, email and passwords to spreadsheets, video calls, Canva, AI tools and online payments."
+           },
+           "how-to-choose-a-career": {
+            "title": "How to Choose a Career: A Beginner's Guide",
+            "description": "Choose a career with confidence: six lenses of good fit, self-discovery worksheets, researching careers, informational interviews and a plan to get started."
+           },
+           "personal-branding-for-beginners": {
+            "title": "Personal Branding for Beginners: Build Your Brand",
+            "description": "Build a personal brand from scratch: find your strengths, write your positioning, set up your profiles and choose where to show up online."
+           },
+           "how-to-create-and-sell-a-digital-product": {
+            "title": "How to Create and Sell a Digital Product",
+            "description": "A story-led, step-by-step guide to your first digital product: find a problem, validate it, build it, price it, list it, find buyers and launch."
+           },
+           "how-to-get-your-first-freelance-client": {
+            "title": "How to Get Your First Freelance Client",
+            "description": "Win your first freelance client: seven places clients come from, proposals and messages that get replies, how to run the call and an 8-week plan."
+           },
+           "how-to-get-paid-as-a-freelancer": {
+            "title": "How to Get Paid as a Freelancer: Invoices and Deposits",
+            "description": "Get paid reliably as a freelancer: pricing structures, contracts, deposits, invoices, payment methods, international clients, late payers and scams."
+           },
+           "how-to-make-your-first-1000-online": {
+            "title": "How to Make Your First $1,000 Online: Beginner Plan",
+            "description": "A step-by-step plan for your first $1,000 online: choose a skill, shape an offer, build proof, set a price, find buyers, deliver and get paid safely."
+           },
+           "making-money-online-things-beginners-need-to-know": {
+            "title": "Making Money Online: 15 Things Beginners Must Know",
+            "description": "Fifteen honest realities of making money online: why it takes time, the skills that matter, how to spot scams, build an offer and find an audience."
+           },
+           "30-day-digital-skills-challenge": {
+            "title": "30-Day Digital Skills Challenge for Beginners",
+            "description": "Learn one money-making digital skill in 30 days: a mission for each day, a portfolio with no clients and a plan to find your first paying people."
+           },
+           "first-2000-online": {
+            "title": "How to Make Your First $2,000 Online in 2026",
+            "description": "Earn your first $2,000 online: the money maths, choosing a path, building proof, finding clients, scripts, pricing and getting paid safely."
+           },
+           "virtual-assistant-pretty-paid-booked": {
+            "title": "How to Become a Virtual Assistant: Beginner's Guide",
+            "description": "Become a virtual assistant from scratch: the skills and tools you need, choosing a niche, building a portfolio, finding clients and pricing your services."
+           },
+           "soft-girl-youtube-creator": {
+            "title": "How to Become a Full-Time YouTube Creator",
+            "description": "Start a YouTube channel as a beginner: choose a niche, plan, script, film and edit, then learn every real way to earn, with a 7, 30 and 90-day plan."
+           }
+          }
+          JSONEOF
+          python3 -c "import json,sys; d=json.load(open('data/seo-overrides.json',encoding='utf8')); print('SEO entries:', len(d)); sys.exit(0 if len(d)==32 else 'ERROR: expected 32 entries. Nothing was saved.')"
+
+      - name: Apply the fixes
+        run: |
+          cat > "$RUNNER_TEMP/patch.py" <<'PYEOF'
+          import re, sys, glob, json
+
+          def rd(p):
+              with open(p, encoding='utf8', newline='') as f: return f.read()
+          def wr(p, s):
+              with open(p, 'w', encoding='utf8', newline='') as f: f.write(s)
+          def once(s, old, new, label):
+              if s.count(old) != 1:
+                  sys.exit(f'PATCH ERROR: expected exactly one match for "{label}", found {s.count(old)}. Nothing was saved.')
+              return s.replace(old, new)
+
+          # ---------- 1. scripts/build.mjs: use the SEO file, with automatic safety nets ----------
+          b = rd('scripts/build.mjs')
+          if 'SEO_OVERRIDES' not in b:
+              helpers = '''
+          // ---- SEO: page titles and meta descriptions ----
+          // data/seo-overrides.json holds a hand-written short title and description per article.
+          // Anything missing or too long falls back to an automatic, safe version.
+          let SEO_OVERRIDES = {};
+          try { SEO_OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo-overrides.json'), 'utf8')); } catch (e) { SEO_OVERRIDES = {}; }
+
+          function fitTitle(t) {
+            t = String(t).replace(/\\s+/g, ' ').trim();
+            const full = `${t} — Her Digital Playbook`;
+            if (full.length <= 70) return full;
+            if (t.length <= 70) return t;
+            const cut = t.slice(0, 68);
+            return `${cut.slice(0, cut.lastIndexOf(' ') > 40 ? cut.lastIndexOf(' ') : 68).replace(/[\\s,:;—-]+$/, '')}…`;
+          }
+
+          function fitDescription(d) {
+            d = String(d || '').replace(/\\s+/g, ' ').trim();
+            if (d.length >= 25 && d.length <= 160) return d;
+            if (d.length < 25) return `${d} Free guides and tools from Her Digital Playbook.`.trim();
+            const cut = d.slice(0, 157);
+            const sentence = cut.lastIndexOf('. ');
+            if (sentence > 90) return cut.slice(0, sentence + 1);
+            return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\\s,:;—-]+$/, '')}…`;
+          }
+          '''
+              b = once(b, "function abs(rel) { return path.join(ROOT, rel); }", helpers + "\nfunction abs(rel) { return path.join(ROOT, rel); }", 'helpers anchor')
+              b = once(b,
+                  "  const description = item.metaDescription || item.excerpt;\n  const title = `${item.title} — Her Digital Playbook`;",
+                  "  const seo = SEO_OVERRIDES[item.id] || {};\n  const description = fitDescription(seo.description || item.metaDescription || item.excerpt);\n  const shortTitle = seo.title || item.title;\n  const title = fitTitle(shortTitle);",
+                  'title/description lines')
+              b = once(b, "      headline: item.title,\n      name: item.title,", "      headline: shortTitle.length <= 110 ? shortTitle : `${shortTitle.slice(0, 107)}…`,\n      name: shortTitle,", 'schema headline')
+              b = once(b, '<title>Redirecting — Her Digital Playbook</title>', '<title>Redirecting — Her Digital Playbook</title>\n<meta name="description" content="Redirecting to the article you asked for on Her Digital Playbook.">', 'legacy redirect description')
+              wr('scripts/build.mjs', b)
+              print('build.mjs patched')
+
+          # ---------- 2. image alt text ----------
+          LOGO_OLD = 'alt="" width='
+          n = 0
+          for p in glob.glob('**/*.html', recursive=True):
+              if p.startswith('node_modules/'): continue
+              s = rd(p)
+              t = s.replace('class="hdr-mark" src="/assets/logo-mark.png" alt=""', 'class="hdr-mark" src="/assets/logo-mark.png" alt="Her Digital Playbook logo"')
+              t = t.replace('class="drawer-mark" src="/assets/logo-mark.png" alt=""', 'class="drawer-mark" src="/assets/logo-mark.png" alt="Her Digital Playbook logo"')
+              if t != s: wr(p, t); n += 1
+          print('logo alt fixed in', n, 'html files')
+
+          j = rd('js/article-render.js')
+          j = once(j, '<img src="${optimizeCloudinaryUrl(item.image, 400)}" alt="" loading="lazy" decoding="async">', '<img src="${optimizeCloudinaryUrl(item.image, 400)}" alt="${esc(item.imageAlt || item.title)}" loading="lazy" decoding="async">', 'sidebar image alt') if 'alt="${esc(item.imageAlt || item.title)}"' not in j else j
+          j = once(j, '<img src="${optimizeCloudinaryUrl(i.image, 400)}" alt="" loading="lazy" decoding="async">', '<img src="${optimizeCloudinaryUrl(i.image, 400)}" alt="${esc(i.imageAlt || i.title)}" loading="lazy" decoding="async">', 'related image alt') if 'alt="${esc(i.imageAlt || i.title)}"' not in j else j
+          wr('js/article-render.js', j)
+
+          t = rd('js/tools.js')
+          if '<img src="${item.image}" alt=""' in t:
+              t = t.replace('<img src="${item.image}" alt=""', '<img src="${item.image}" alt="${esc(item.title)}"')
+              wr('js/tools.js', t)
+          s = rd('js/search.js')
+          if '<img src="${esc(src)}" alt=""' in s:
+              s = s.replace('<img src="${esc(src)}" alt=""', '<img src="${esc(src)}" alt="${esc(d.title)}"')
+              wr('js/search.js', s)
+
+          # ---------- 3. hand-written pages: titles and descriptions ----------
+          PAGES = {
+           'join-our-girl-gang.html': ("Join the Her Digital Playbook Girl Gang for Big Sis letters, career advice, AI tips, freelancing leads, online business ideas and free resources.", None),
+           'pages/client-simulator.html': ("Practise real freelance moments with branching scenarios: low budgets, scope creep, late payment and raising your rates, then get a skills debrief.", None),
+           'pages/game-room.html': ("Six mini-games for money decisions, client judgement, pricing and spotting scams, plus a daily challenge. Free, with an explanation for every answer.", None),
+           'pages/glossary.html': ("124 digital, freelance, marketing, money and business terms explained in plain language, with examples. Search, save terms and practise with flashcards.", ("The Digital Girl Glossary | Digital &amp; Business Terms in Plain Language", "The Digital Girl Glossary | Business Terms Explained")),
+           'pages/money-path.html': ("Answer nine questions and compare 14 digital income directions against your time, budget and strengths. Get a ranked shortlist and a 30-day plan.", None),
+           'pages/playground.html': ("Practise real skills with interactive tools: explore income paths, rehearse freelance client situations, play money games and learn digital terms.", None),
+           'pages/start-here.html': ("Not sure where to begin? Answer five quick questions about your goal and time, and get a personal route through the Playground and a first-week plan.", None),
+           'pages/templates.html': ("22 free templates to fill in, copy, download or print: proposals, client scripts, payment reminders, income trackers, salary script and more.", None),
+          }
+          for p, (desc, title) in PAGES.items():
+              s = rd(p)
+              m = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
+              if not m: sys.exit(f'{p}: no description found. Nothing was saved.')
+              old = m.group(1)
+              if old != desc: s = s.replace(old, desc)
+              if title and title[0] in s: s = s.replace(title[0], title[1])
+              wr(p, s)
+              assert 25 <= len(desc) <= 160, (p, len(desc))
+
+          s = rd('pages/404.html')
+          if 'name="description"' not in s:
+              s = re.sub(r'(<title>.*?</title>)', r'\1\n<meta name="description" content="The page you were looking for could not be found. Head back to the Her Digital Playbook homepage to find articles, free tools and guides.">', s, count=1, flags=re.S)
+              wr('pages/404.html', s)
+          print('static pages patched')
+
+          # the Girl Gang page is generated by build.mjs, so fix its description there too
+          b = rd('scripts/build.mjs')
+          OLD_G = 'Join the Her Digital Playbook Girl Gang for Big Sis letters, career advice, AI tips, freelancing opportunities, online business ideas, practical guidance, free resources and more.'
+          NEW_G = 'Join the Her Digital Playbook Girl Gang for Big Sis letters, career advice, AI tips, freelancing leads, online business ideas and free resources.'
+          if OLD_G in b:
+              wr('scripts/build.mjs', b.replace(OLD_G, NEW_G))
+              print('Girl Gang description fixed in build.mjs')
+
+          PYEOF
+          python3 "$RUNNER_TEMP/patch.py"
+
+      - name: Make the build report a broken SEO file instead of ignoring it
+        run: |
+          python3 - <<'FIXEOF'
+          p = 'scripts/build.mjs'
+          s = open(p, encoding='utf8').read()
+          old = "catch (e) { SEO_OVERRIDES = {}; }"
+          new = "catch (e) { console.error('ERROR: data/seo-overrides.json is not valid JSON: ' + e.message); process.exit(1); }"
+          if old in s:
+              open(p, 'w', encoding='utf8').write(s.replace(old, new))
+              print('build.mjs now stops if the SEO file is broken')
+          else:
+              print('build.mjs already reports a broken SEO file')
+          FIXEOF
+
+      - name: Rebuild and check the site
+        run: |
+          node scripts/build.mjs
+          node scripts/build.mjs --check
+          node scripts/check.mjs
+
+      - name: Scan every page for the three problems
+        run: |
+          cat > "$RUNNER_TEMP/scan.py" <<'SCANEOF'
+          import re, glob, sys
+          bad = 0
+          for f in sorted(glob.glob('*.html') + glob.glob('blog/*.html') + glob.glob('pages/*.html') + glob.glob('tools/*.html')):
+              if f == 'pinterest-665e5.html': continue
+              s = open(f, encoding='utf8').read()
+              t = re.search(r'<title>(.*?)</title>', s, re.S).group(1).strip()
+              m = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
+              d = m.group(1) if m else None
+              noalt = [i for i in re.findall(r'<img\b[^>]*>', s) if not re.search(r'\balt="[^"]+"', i)]
+              problems = []
+              if len(t) > 70: problems.append(f'title is {len(t)} characters')
+              if d is None or not 25 <= len(d) <= 160: problems.append('description is ' + ('missing' if d is None else f'{len(d)} characters'))
+              if noalt: problems.append(f'{len(noalt)} image(s) without alt text')
+              if problems:
+                  bad += 1
+                  print('PROBLEM', f, problems)
+          if bad:
+              print(f'ERROR: {bad} page(s) still have SEO problems. Nothing was saved.')
+              sys.exit(1)
+          import json, html, os
+          ov = json.load(open('data/seo-overrides.json', encoding='utf8'))
+          miss = 0
+          for k, v in ov.items():
+              f = 'blog/' + k + '.html'
+              s = open(f, encoding='utf8').read()
+              t = html.unescape(re.search(r'<title>(.*?)</title>', s, re.S).group(1))
+              d = html.unescape(re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1))
+              if v['title'] not in t or d != v['description']:
+                  miss += 1
+                  print('NOT APPLIED', k, '|', t)
+          if miss:
+              print(f'ERROR: {miss} hand-written title(s)/description(s) did not reach the pages. Nothing was saved.')
+              sys.exit(1)
+          print('OK: all 32 hand-written titles and descriptions are on the pages.')
+          print('OK: every page has a title of 70 characters or less, a description of 25 to 160 characters, and alt text on every image.')
+          SCANEOF
+          python3 "$RUNNER_TEMP/scan.py"
+
+      - name: Make sure nothing unexpected changed
+        run: |
+          git status --porcelain | sed 's/^...//' > "$RUNNER_TEMP/changed.txt"
+          wc -l < "$RUNNER_TEMP/changed.txt"
+          if grep -vE '^(blog/[a-z0-9-]+\.html|pages/[a-z0-9-]+\.html|tools/[a-z0-9-]+\.html|[a-z0-9-]+\.html|components/[a-z-]+\.html|js/(article-render|search|tools)\.js|scripts/build\.mjs|data/seo-overrides\.json|sitemap\.xml|vercel\.json)$' "$RUNNER_TEMP/changed.txt"; then
+            echo "ERROR: the files listed above changed but were not expected to. Nothing was saved."
+            exit 1
+          fi
+          echo "Only the expected files changed."
+
+      - name: Save the change under your own GitHub name
+        run: |
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit. The fixes were already on the site."
+          else
+            git commit -m "SEO: short unique titles, 25-160 character descriptions and alt text on every page"
+            git push
+          fi
