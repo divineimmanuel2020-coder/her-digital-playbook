@@ -76,6 +76,32 @@ const { readingTime, feedImage } = await load('js/feed-utils.js');
 const changed = [];
 const written = new Set();
 
+
+// ---- SEO: page titles and meta descriptions ----
+// data/seo-overrides.json holds a hand-written short title and description per article.
+// Anything missing or too long falls back to an automatic, safe version.
+let SEO_OVERRIDES = {};
+try { SEO_OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo-overrides.json'), 'utf8')); } catch (e) { SEO_OVERRIDES = {}; }
+
+function fitTitle(t) {
+  t = String(t).replace(/\s+/g, ' ').trim();
+  const full = `${t} — Her Digital Playbook`;
+  if (full.length <= 70) return full;
+  if (t.length <= 70) return t;
+  const cut = t.slice(0, 68);
+  return `${cut.slice(0, cut.lastIndexOf(' ') > 40 ? cut.lastIndexOf(' ') : 68).replace(/[\s,:;—-]+$/, '')}…`;
+}
+
+function fitDescription(d) {
+  d = String(d || '').replace(/\s+/g, ' ').trim();
+  if (d.length >= 25 && d.length <= 160) return d;
+  if (d.length < 25) return `${d} Free guides and tools from Her Digital Playbook.`.trim();
+  const cut = d.slice(0, 157);
+  const sentence = cut.lastIndexOf('. ');
+  if (sentence > 90) return cut.slice(0, sentence + 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,:;—-]+$/, '')}…`;
+}
+
 function abs(rel) { return path.join(ROOT, rel); }
 function read(rel) { return fs.readFileSync(abs(rel), 'utf8'); }
 
@@ -177,8 +203,10 @@ function socialImageUrl(url) {
 function articlePage(item) {
   const isTool = item.type === 'tool';
   const canonical = `${SITE_URL}${itemPath(item)}`;
-  const description = item.metaDescription || item.excerpt;
-  const title = `${item.title} — Her Digital Playbook`;
+  const seo = SEO_OVERRIDES[item.id] || {};
+  const description = fitDescription(seo.description || item.metaDescription || item.excerpt);
+  const shortTitle = seo.title || item.title;
+  const title = fitTitle(shortTitle);
   const { html, chapters, layoutClass } = renderArticleContent(item, ALL_ITEMS);
   // Clean-URL pages (/<slug>) are not inside a folder, so their assets must be
   // root-absolute; the folder pages (/blog/<id>.html) keep the relative "../".
@@ -198,8 +226,8 @@ function articlePage(item) {
     {
       '@context': 'https://schema.org',
       '@type': isTool ? 'WebPage' : 'Article',
-      headline: item.title,
-      name: item.title,
+      headline: shortTitle.length <= 110 ? shortTitle : `${shortTitle.slice(0, 107)}…`,
+      name: shortTitle,
       description,
       image: [shareImage],
       ...(item.date ? { datePublished: item.date, dateModified: item.date } : {}),
@@ -366,7 +394,7 @@ function homepage() {
 function invitePage() {
   const canonical = `${SITE_URL}/join-our-girl-gang`;
   const title = 'Join Our Girl Gang \uD83C\uDF80 | Her Digital Playbook';
-  const description = "Join the Her Digital Playbook Girl Gang for Big Sis letters, career advice, AI tips, freelancing opportunities, online business ideas, practical guidance, free resources and more.";
+  const description = "Join the Her Digital Playbook Girl Gang for Big Sis letters, career advice, AI tips, freelancing leads, online business ideas and free resources.";
   const ogImage = `${SITE_URL}/assets/join-our-girl-gang-og.png`;
   const newsletterSection = read('sections/newsletter.html').trim();
 
@@ -435,6 +463,7 @@ ${GENERATED_MARK}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, follow">
 <title>Redirecting — Her Digital Playbook</title>
+<meta name="description" content="Redirecting to the article you asked for on Her Digital Playbook.">
 <link rel="canonical" href="${SITE_URL}/">
 <script>
   // Old links looked like /pages/article.html?id=<slug>. Every article now has

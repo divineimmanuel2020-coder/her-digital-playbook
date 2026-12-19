@@ -833,7 +833,7 @@ function editorialHtml(item, bodyHtml, chapters, allItems) {
         <div class="tool-recs-grid">
           ${picks.map((i) => `
           <a class="tool-rec-card" href="${itemPath(i)}" data-internal-article="${esc(i.id)}">
-            <img src="${optimizeCloudinaryUrl(i.image, 400)}" alt="" loading="lazy" decoding="async">
+            <img src="${optimizeCloudinaryUrl(i.image, 400)}" alt="${esc(i.imageAlt || i.title)}" loading="lazy" decoding="async">
             <span><strong>${esc(i.title)}</strong><em>${esc(i.readTime || i.category)}</em></span>
           </a>`).join('')}
         </div>

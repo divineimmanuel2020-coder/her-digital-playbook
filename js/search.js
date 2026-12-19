@@ -135,7 +135,7 @@ function thumb(d) {
     const src = d.image.includes('res.cloudinary.com') && d.image.includes('/upload/')
       ? d.image.replace(/\/upload\/(?:[^/]*\/)?/, '/upload/c_fill,w_144,h_144,q_auto,f_auto/')
       : d.image;
-    return `<span class="sx-thumb"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`;
+    return `<span class="sx-thumb"><img src="${esc(src)}" alt="${esc(d.title)}" loading="lazy" decoding="async"></span>`;
   }
   return `<span class="sx-thumb sx-thumb-ico" aria-hidden="true">${esc(d.icon || '🎀')}</span>`;
 }

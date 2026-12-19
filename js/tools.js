@@ -255,7 +255,7 @@ function recommendations(ids) {
           .map(
             (item) => `
           <a class="tool-rec-card" href="${BASE}${itemPath(item).slice(1)}">
-            <img src="${item.image}" alt="" loading="lazy">
+            <img src="${item.image}" alt="${esc(item.title)}" loading="lazy">
             <span>
               <strong>${esc(item.title)}</strong>
               <em>${esc(item.readTime || 'Quick read')}</em>
