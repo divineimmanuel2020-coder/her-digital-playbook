@@ -127,5 +127,4 @@
   "title": "How to Become a Full-Time YouTube Creator",
   "description": "Start a YouTube channel as a beginner: choose a niche, plan, script, film and edit, then learn every real way to earn, with a 7, 30 and 90-day plan."
  }
-}          JSONEOF
-python3 -c "import json; d=json.load(open('data/seo-overrides.json',encoding='utf8')); print('SEO entries:', len(d))"
+}

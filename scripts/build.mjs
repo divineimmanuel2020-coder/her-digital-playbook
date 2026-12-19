@@ -81,7 +81,7 @@ const written = new Set();
 // data/seo-overrides.json holds a hand-written short title and description per article.
 // Anything missing or too long falls back to an automatic, safe version.
 let SEO_OVERRIDES = {};
-try { SEO_OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo-overrides.json'), 'utf8')); } catch (e) { SEO_OVERRIDES = {}; }
+try { SEO_OVERRIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo-overrides.json'), 'utf8')); } catch (e) { console.error('ERROR: data/seo-overrides.json is not valid JSON: ' + e.message); process.exit(1); }
 
 function fitTitle(t) {
   t = String(t).replace(/\s+/g, ' ').trim();
