@@ -1,8 +1,9 @@
 /* =============================================
    WELCOME-EMAIL-TEMPLATE.JS
-   The full "Welcome Home, Gorgeous" redesign — a colourful,
-   editorial, table-based HTML email built for real email client
-   compatibility (Gmail, Gmail mobile, Outlook, Apple Mail, Yahoo).
+   "Welcome home" — the editorial redesign of the Her Digital Playbook
+   welcome email. A calm, magazine-style letter instead of a stack of
+   coloured cards: deep plum and gold, large italic serif headlines,
+   one cover-led feature, and a personal letter from Princess.
 
    Two placeholders are swapped by api/subscribe.js at send time,
    exactly as before — nothing about the sending logic changed:
@@ -10,18 +11,15 @@
      {{SUBSCRIBER_NAME}}   -> the subscriber's real name
      {{UNSUBSCRIBE_URL}}   -> their real unsubscribe link
 
-   Design notes:
-   - Every layout is a single-column, role="presentation" table —
-     no side-by-side card grids that could break in Outlook, so
-     nothing needs a media query to "stack" on mobile; it's already
-     one column everywhere, which is also simply the safest pattern
-     across every major email client.
-   - No <img> tags at all — every visual element is colour, type,
-     and emoji, so the email looks exactly the same whether or not
-     the subscriber's client blocks images.
-   - Colours pull directly from the Her Digital Playbook palette:
-     blush pink, hot pink/raspberry, lilac, peach, butter yellow,
-     deep plum, and burgundy, each used section-by-section.
+   Built for real email clients (Gmail, Gmail mobile, Outlook, Apple
+   Mail, Yahoo):
+   - Every layout is a role="presentation" table, 600px wide, with
+     solid bgcolor fallbacks, so it holds up without CSS support.
+   - The only images are three article/tool covers. Each has alt text
+     and a coloured fallback, so the email still reads well if the
+     subscriber's client blocks images.
+   - Headlines use Playfair Display where the client allows web fonts
+     (Apple Mail, iOS Mail) and fall back to Georgia everywhere else.
    ============================================= */
 
 export const WELCOME_EMAIL_TEMPLATE = `<!DOCTYPE html>
@@ -30,263 +28,249 @@ export const WELCOME_EMAIL_TEMPLATE = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>Welcome to Her Digital Playbook</title>
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Welcome home to Her Digital Playbook</title>
 <!--[if mso]>
 <style type="text/css">
-  body, table, td { font-family: Arial, Helvetica, sans-serif !important; }
+  body, table, td, p, a { font-family: Georgia, 'Times New Roman', serif !important; }
 </style>
 <![endif]-->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
 <style type="text/css">
-  body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; background-color:#FFF8F2; }
-  table { border-collapse:collapse; }
-  img { border:0; line-height:100%; outline:none; text-decoration:none; }
+  body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; background-color:#F3E6DF; }
+  table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+  img { border:0; line-height:100%; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; }
   a { text-decoration:none; }
-  .email-wrapper { width:100%; background-color:#FFF8F2; }
-  .email-container { max-width:600px; margin:0 auto; }
-  @media only screen and (max-width:600px) {
-    .email-container { width:100% !important; }
+  .display { font-family:'Playfair Display', Georgia, 'Times New Roman', serif; }
+  @media only screen and (max-width:620px) {
+    .shell { width:100% !important; }
+    .gutter { padding-left:24px !important; padding-right:24px !important; }
+    .hero-title { font-size:42px !important; line-height:1.08 !important; }
+    .h2 { font-size:28px !important; line-height:1.15 !important; }
     .stack { display:block !important; width:100% !important; }
-    .px-mobile { padding-left:20px !important; padding-right:20px !important; }
-    .hero-headline { font-size:30px !important; line-height:1.15 !important; }
-    .section-headline { font-size:22px !important; }
-    .card-pad { padding:20px !important; }
-    .btn-full { display:block !important; width:100% !important; }
+    .stack-pad { padding:0 0 18px 0 !important; }
+    .cover-feature { width:230px !important; max-width:70% !important; height:auto !important; }
+    .cover-pick { width:100% !important; max-width:100% !important; height:auto !important; }
+    .pick-l { padding:0 8px 0 0 !important; }
+    .pick-r { padding:0 0 0 8px !important; }
+    .pick-title { font-size:17px !important; }
+    .row-title { display:block !important; width:100% !important; padding:18px 0 4px 0 !important; }
+    .row-body { display:block !important; width:100% !important; padding:0 0 18px 0 !important; }
+    .btn-wide a { display:block !important; }
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background-color:#FFF8F2;">
+<body style="margin:0;padding:0;background-color:#F3E6DF;">
 
   <!-- Preheader (hidden preview text) -->
-  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#FFF8F2;">
-    Hi {{SUBSCRIBER_NAME}} \u2014 welcome to the Girl Gang. Money moves, career glow-ups, and opportunities from Lagos to London are waiting inside. \u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C\u200C
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F3E6DF;">
+    {{SUBSCRIBER_NAME}}, you're in. Here is what to expect, and the one guide I'd read first.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
   </div>
 
-  <table role="presentation" class="email-wrapper" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3E6DF" style="background-color:#F3E6DF;">
     <tr>
-      <td align="center" style="padding:24px 12px;">
-        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background-color:#FFFFFF;border-radius:24px;overflow:hidden;">
+      <td align="center" style="padding:28px 12px 36px;">
+
+        <table role="presentation" class="shell" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
 
           <!-- ============ MASTHEAD ============ -->
           <tr>
-            <td align="center" bgcolor="#4A2545" style="background-color:#4A2545;padding:22px 20px;">
-              <span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:22px;color:#F6C9D6;">Her\u2661</span>
-              <span style="font-family:Arial,Helvetica,sans-serif;font-size:15px;letter-spacing:2px;color:#FFFFFF;font-weight:bold;">&nbsp;&nbsp;DIGITAL PLAYBOOK</span>
+            <td align="center" style="padding:0 0 22px;">
+              <a href="https://herdigitalplaybook.com/" style="text-decoration:none;">
+                <span class="display" style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-size:30px;line-height:1;color:#3A1B32;">Her</span><span style="font-family:Georgia,serif;font-size:15px;color:#EC5C82;">&nbsp;&#9825;</span>
+              </a>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:5px;line-height:1.6;color:#7A5A68;padding-top:4px;">DIGITAL PLAYBOOK</div>
             </td>
           </tr>
 
           <!-- ============ HERO ============ -->
           <tr>
-            <td class="px-mobile" align="center" bgcolor="#FDEEF2" style="background-color:#FDEEF2;background-image:linear-gradient(135deg,#FDEEF2 0%,#FBE0E8 55%,#FFF3E9 100%);padding:44px 36px 40px;">
-              <p style="margin:0 0 6px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;color:#EC5C82;">Hi {{SUBSCRIBER_NAME}},</p>
-              <h1 class="hero-headline" style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:36px;line-height:1.1;color:#3A1B32;font-weight:900;letter-spacing:-0.5px;">WELCOME HOME,<br>GORGEOUS. \ud83c\udf80</h1>
-              <p style="margin:0 auto;max-width:440px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#5C4650;">You're officially part of the <strong>Her Digital Playbook Girl Gang</strong> \u2014 and honestly? I'm so happy you're here.</p>
-              <p style="margin:16px auto 0;max-width:440px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#5C4650;">This inbox is about to become your spot for money moves, career opportunities, digital skills, business ideas, AI, freelancing, online income, tools, and the honest big-sis advice to actually use all of it.</p>
-            </td>
-          </tr>
-
-          <!-- ============ WHAT YOU'LL GET ============ -->
-          <tr>
-            <td class="px-mobile" style="padding:40px 28px 12px;">
-              <p style="margin:0 0 22px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:2px;color:#C9A253;font-weight:bold;text-transform:uppercase;">What You'll Get Here</p>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="px-mobile" style="padding:0 28px;">
+            <td bgcolor="#2B1026" class="gutter" style="background-color:#2B1026;padding:64px 48px 56px;border-radius:6px 6px 0 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td bgcolor="#FBE0E8" style="background-color:#FBE0E8;border-radius:16px;padding:20px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#7A2039;">\ud83d\udcb8 Money Moves</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">Practical ways to make money online, grow your income, and discover new income streams.</p>
+                  <td style="padding:0 0 30px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="44" height="2" bgcolor="#C9A253" style="width:44px;height:2px;line-height:2px;font-size:0;background-color:#C9A253;">&nbsp;</td></tr></table>
                   </td>
                 </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
                 <tr>
-                  <td bgcolor="#E6E0F5" style="background-color:#E6E0F5;border-radius:16px;padding:20px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#4A2545;">\ud83d\udcbc Career Glow-Ups</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">CV advice, LinkedIn strategy, salary negotiation, remote work, and international career opportunities.</p>
+                  <td>
+                    <h1 class="hero-title display" style="margin:0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-0.5px;color:#FFF3EC;">Welcome home, {{SUBSCRIBER_NAME}}.</h1>
                   </td>
                 </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
                 <tr>
-                  <td bgcolor="#FCD9C2" style="background-color:#FCD9C2;border-radius:16px;padding:20px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#7A3B1D;">\ud83d\udcbb Digital Skills</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">AI, freelancing, virtual assistance, content creation, and other skills that actually pay.</p>
+                  <td style="padding:26px 0 0;">
+                    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;color:#EBD3DD;">You've just joined the Her Digital Playbook Girl Gang: women building income, careers and options, one practical move at a time. I'm really glad you're here.</p>
                   </td>
                 </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
                 <tr>
-                  <td bgcolor="#FDE9A8" style="background-color:#FDE9A8;border-radius:16px;padding:20px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#6B5416;">\ud83d\udecd\ufe0f Business Ideas</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">Digital products, online businesses, personal brands, and turning your skills into real income.</p>
-                  </td>
-                </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
-                <tr>
-                  <td bgcolor="#4A2545" style="background-color:#4A2545;border-radius:16px;padding:20px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#F6C9D6;">\ud83c\udf0d Opportunities</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#EAD9E5;">Jobs, fellowships, scholarships, grants, and programmes worth knowing about \u2014 wherever you are.</p>
-                  </td>
-                </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
-                <tr>
-                  <td bgcolor="#F6C9D6" style="background-color:#F6C9D6;border-radius:16px;padding:20px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#7A2039;">\ud83c\udf81 Tools &amp; Resources</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">Calculators, templates, guides, checklists, and prompts you can actually use today.</p>
+                  <td style="padding:34px 0 0;">
+                    <table role="presentation" class="btn-wide" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="center" bgcolor="#EC5C82" style="background-color:#EC5C82;border-radius:40px;">
+                          <a href="https://herdigitalplaybook.com/blog/first-2000-online.html" style="display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;letter-spacing:0.3px;color:#FFFFFF;">Start with the $2,000 guide</a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- ============ BIG SIS TIP ============ -->
+          <!-- ============ WHAT YOU'LL FIND HERE ============ -->
           <tr>
-            <td style="padding:40px 0 0;">
+            <td bgcolor="#FFFAF6" class="gutter" style="background-color:#FFFAF6;padding:52px 48px 14px;">
+              <h2 class="h2 display" style="margin:0 0 6px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:32px;line-height:1.15;color:#3A1B32;">What lands in your inbox</h2>
+              <p style="margin:0 0 26px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.7;color:#6E5461;">Practical, honest and written for real life. No gurus, no guaranteed riches.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+                <tr>
+                  <td class="row-title" width="168" valign="top" style="width:168px;padding:20px 16px 20px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.3;color:#7A2039;">Money moves</td>
+                  <td class="row-body" valign="top" style="padding:21px 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#4F3A45;">Realistic ways to earn online, grow your income and open new income streams.</td>
+                </tr>
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+                <tr>
+                  <td class="row-title" width="168" valign="top" style="width:168px;padding:20px 16px 20px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.3;color:#7A2039;">Career glow-ups</td>
+                  <td class="row-body" valign="top" style="padding:21px 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#4F3A45;">CV and LinkedIn advice, salary negotiation, remote work and roles beyond your borders.</td>
+                </tr>
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+                <tr>
+                  <td class="row-title" width="168" valign="top" style="width:168px;padding:20px 16px 20px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.3;color:#7A2039;">Digital skills</td>
+                  <td class="row-body" valign="top" style="padding:21px 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#4F3A45;">AI, freelancing, virtual assistance and content creation: skills that actually pay.</td>
+                </tr>
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+                <tr>
+                  <td class="row-title" width="168" valign="top" style="width:168px;padding:20px 16px 20px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.3;color:#7A2039;">Business ideas</td>
+                  <td class="row-body" valign="top" style="padding:21px 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#4F3A45;">Digital products, online businesses and personal brands built around what you already know.</td>
+                </tr>
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+                <tr>
+                  <td class="row-title" width="168" valign="top" style="width:168px;padding:20px 16px 20px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.3;color:#7A2039;">Opportunities</td>
+                  <td class="row-body" valign="top" style="padding:21px 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#4F3A45;">Jobs, fellowships, scholarships and grants worth your time, wherever you live.</td>
+                </tr>
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+                <tr>
+                  <td class="row-title" width="168" valign="top" style="width:168px;padding:20px 16px 20px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.3;color:#7A2039;">Tools and templates</td>
+                  <td class="row-body" valign="top" style="padding:21px 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#4F3A45;">Calculators, checklists, guides and prompts you can use the same day.</td>
+                </tr>
+                <tr><td colspan="2" height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ============ BIG-SIS NOTE ============ -->
+          <tr>
+            <td bgcolor="#FFFAF6" class="gutter" style="background-color:#FFFAF6;padding:30px 48px 52px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td class="card-pad" bgcolor="#3A1B32" style="background-color:#3A1B32;padding:44px 40px;" align="center">
-                    <p style="margin:0 0 10px;font-family:Georgia,serif;font-size:52px;line-height:0.5;color:#C9A253;">&#8220;</p>
-                    <p style="margin:0 0 16px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:2px;color:#EC5C82;font-weight:bold;text-transform:uppercase;">A Little Big-Sis Talk \ud83d\udc8c</p>
-                    <p style="margin:0 auto;max-width:440px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.5;color:#FFF8F2;">Don't wait until you feel completely ready.</p>
-                    <p style="margin:16px auto 0;max-width:440px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#EAD9E5;">The girl who starts with one skill, one idea, one application, or one tiny offer today can be in a completely different financial position twelve months from now. You don't need to have everything figured out. You just need to start making better moves. That's what we're here for.</p>
+                  <td width="3" bgcolor="#EC5C82" style="width:3px;background-color:#EC5C82;font-size:0;line-height:0;">&nbsp;</td>
+                  <td style="padding:4px 0 4px 26px;">
+                    <p class="display" style="margin:0 0 14px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:27px;line-height:1.3;color:#3A1B32;">Don't wait until you feel completely ready.</p>
+                    <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.75;color:#5C4650;">The woman who starts with one skill, one idea, one application or one small offer today can be in a very different financial position a year from now. You don't need everything figured out. You just need to start making better moves.</p>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- ============ SO WHERE DO WE START ============ -->
+          <!-- ============ START HERE (FEATURE) ============ -->
           <tr>
-            <td class="px-mobile" style="padding:40px 28px 8px;" align="center">
-              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:900;color:#3A1B32;" class="section-headline">SO... WHERE DO WE START? \ud83c\udf80</p>
-              <p style="margin:10px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#8A7480;">A few places to jump in right now \u2014 no overwhelm, just pick one.</p>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="px-mobile" style="padding:16px 28px 0;">
+            <td bgcolor="#F8E3E7" class="gutter" style="background-color:#F8E3E7;padding:52px 48px 22px;">
+              <h2 class="h2 display" style="margin:0 0 26px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:32px;line-height:1.15;color:#3A1B32;">If you only read one thing this week</h2>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="border:1.5px solid #FBE0E8;border-radius:16px;padding:22px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#3A1B32;">\ud83d\udcb8 Make Your First $2,000 Online</p>
-                    <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">Discover practical ways to begin building online income \u2014 no guesswork, just a real plan.</p>
-                    <a href="https://herdigitalplaybook.com/blog/first-2000-online.html" class="btn-full" style="display:inline-block;background-color:#EC5C82;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;padding:12px 24px;border-radius:50px;">READ THE GUIDE \u2192</a>
+                  <td class="stack stack-pad" width="214" valign="top" style="width:214px;padding:0 26px 0 0;">
+                    <a href="https://herdigitalplaybook.com/blog/first-2000-online.html">
+                      <img class="cover-feature" src="https://res.cloudinary.com/s9jk4ddk/image/upload/w_428,q_auto,f_jpg/v1786870402/file_00000000a1e481f4b8afbef41a657059_xowqqd.png" width="214" alt="Cover of the guide: Let's make your first $2,000 online" style="display:block;width:214px;max-width:100%;height:auto;border-radius:10px;background-color:#EC5C82;">
+                    </a>
                   </td>
-                </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="border:1.5px solid #E6E0F5;border-radius:16px;padding:22px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#3A1B32;">\ud83d\udcbb Build Your Digital Skills</p>
-                    <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">Explore every Money Mission and pick a skill worth learning this week.</p>
-                    <a href="https://herdigitalplaybook.com/#articles" class="btn-full" style="display:inline-block;background-color:#EC5C82;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;padding:12px 24px;border-radius:50px;">EXPLORE ARTICLES \u2192</a>
-                  </td>
-                </tr>
-                <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
-                <tr>
-                  <td style="border:1.5px solid #FCD9C2;border-radius:16px;padding:22px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#3A1B32;">\ud83e\uddf0 Explore Free Tools</p>
-                    <p style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#5C4650;">Calculators and checklists to help you price, plan, and negotiate with confidence.</p>
-                    <a href="https://herdigitalplaybook.com/#tools" class="btn-full" style="display:inline-block;background-color:#EC5C82;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;padding:12px 24px;border-radius:50px;">TRY A TOOL \u2192</a>
+                  <td class="stack" valign="top" style="padding:2px 0 0;">
+                    <p class="display" style="margin:0 0 12px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.25;color:#7A2039;">Let's make your first $2,000 online</p>
+                    <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.7;color:#4F3A45;">A calm, step-by-step plan for your first real online income: what to sell, who to sell it to, how to price it and how to get paid safely. It's the guide I'd hand you first.</p>
+                    <a href="https://herdigitalplaybook.com/blog/first-2000-online.html" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#7A2039;border-bottom:2px solid #EC5C82;padding-bottom:2px;">Read the guide</a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- ============ INTERNATIONAL GIRL GANG ============ -->
+          <!-- ============ TWO MORE PICKS ============ -->
           <tr>
-            <td style="padding:44px 0 0;">
+            <td bgcolor="#F8E3E7" class="gutter" style="background-color:#F8E3E7;padding:30px 48px 56px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td height="1" bgcolor="#EBC3CD" style="height:1px;line-height:1px;font-size:0;background-color:#EBC3CD;">&nbsp;</td></tr>
+              </table>
+              <p style="margin:26px 0 22px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;line-height:1.5;color:#5C4650;">And when you want a little more:</p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td class="card-pad" align="center" bgcolor="#7A2039" style="background-color:#7A2039;background-image:linear-gradient(120deg,#7A2039 0%,#4A2545 100%);padding:40px 30px;">
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.6;font-weight:900;color:#FFFFFF;text-align:center;">FROM LAGOS TO LONDON.<br>FROM ACCRA TO TORONTO.<br>FROM NAIROBI TO NEW YORK.</p>
-                    <p style="margin:14px 0 0;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#F6C9D6;text-align:center;">Wherever you are \u2014 you're welcome here. \ud83c\udf0d</p>
+                  <td class="pick-l" width="50%" valign="top" style="width:50%;padding:0 12px 0 0;">
+                    <a href="https://herdigitalplaybook.com/how-to-make-a-living-online-without-showing-your-face">
+                      <img class="cover-pick" src="https://res.cloudinary.com/s9jk4ddk/image/upload/w_500,q_auto,f_jpg/v1790669353/file_00000000f12081f485f48daeabb7f720_ytogww.png" width="250" alt="Cover of the guide: How to make a living online without showing your face" style="display:block;width:100%;max-width:250px;height:auto;border-radius:10px;background-color:#C9A253;">
+                    </a>
+                    <p class="display pick-title" style="margin:14px 0 6px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.3;color:#3A1B32;">Earn without showing your face</p>
+                    <p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.6;color:#5C4650;">Faceless income models, compared honestly.</p>
+                    <a href="https://herdigitalplaybook.com/how-to-make-a-living-online-without-showing-your-face" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:#7A2039;border-bottom:2px solid #EC5C82;padding-bottom:2px;">Read the guide</a>
+                  </td>
+                  <td class="pick-r" width="50%" valign="top" style="width:50%;padding:0 0 0 12px;">
+                    <a href="https://herdigitalplaybook.com/tools/freelance-rate-calculator.html">
+                      <img class="cover-pick" src="https://res.cloudinary.com/s9jk4ddk/image/upload/w_500,q_auto,f_jpg/v1785067838/file_00000000d74481f491ee4f73866522df_m1irsi.png" width="250" alt="Cover of the free Freelance Rate Calculator" style="display:block;width:100%;max-width:250px;height:auto;border-radius:10px;background-color:#4A2545;">
+                    </a>
+                    <p class="display pick-title" style="margin:14px 0 6px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.3;color:#3A1B32;">Price your work with confidence</p>
+                    <p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.6;color:#5C4650;">The free Freelance Rate Calculator.</p>
+                    <a href="https://herdigitalplaybook.com/tools/freelance-rate-calculator.html" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:#7A2039;border-bottom:2px solid #EC5C82;padding-bottom:2px;">Try the tool</a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- ============ COMMUNITY ============ -->
+          <!-- ============ WHEREVER YOU ARE ============ -->
           <tr>
-            <td class="px-mobile" align="center" style="padding:40px 30px;">
-              <p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:900;color:#3A1B32;" class="section-headline">YOU'RE ONE OF US NOW. \ud83e\udd17\ud83c\udf80</p>
-              <p style="margin:0 auto;max-width:440px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#5C4650;">The Girl Gang is women supporting women \u2014 sharing opportunities, learning new skills, and making smarter money moves together. No gatekeeping, no judgment. Just girls actually helping girls build something real.</p>
-            </td>
-          </tr>
-
-          <!-- ============ PRIMARY CTA ============ -->
-          <tr>
-            <td align="center" style="padding:8px 28px 44px;">
-              <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:900;color:#3A1B32;">LET'S GET STARTED, GORGEOUS. \ud83c\udf80</p>
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td bgcolor="#EC5C82" style="background-color:#EC5C82;background-image:linear-gradient(120deg,#F6C9D6,#EC5C82,#C9A253);border-radius:50px;">
-                    <a href="https://herdigitalplaybook.com/" class="btn-full" style="display:inline-block;padding:16px 40px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#FFFFFF;letter-spacing:0.5px;">EXPLORE HER DIGITAL PLAYBOOK \u2192</a>
-                  </td>
-                </tr>
-              </table>
+            <td align="center" bgcolor="#4A2545" class="gutter" style="background-color:#4A2545;padding:58px 48px;">
+              <p class="display" style="margin:0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:26px;line-height:1.55;color:#F6C9D6;">From Lagos to London.<br>From Accra to Toronto.<br>From Nairobi to New York.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px auto 22px;"><tr><td width="44" height="2" bgcolor="#C9A253" style="width:44px;height:2px;line-height:2px;font-size:0;background-color:#C9A253;">&nbsp;</td></tr></table>
+              <p style="margin:0 auto;max-width:420px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.75;color:#EBD3DD;">Wherever you are, you're welcome here. This is women supporting women: sharing opportunities, learning new skills and making smarter money moves together. No gatekeeping, no judgment.</p>
             </td>
           </tr>
 
           <!-- ============ PERSONAL LETTER ============ -->
           <tr>
-            <td class="px-mobile" bgcolor="#FFF8F2" style="background-color:#FFF8F2;padding:40px 32px;">
-              <p style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.7;color:#5C4650;">Please don't think you have to become a completely different person to build the life you want.</p>
-              <p style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.7;color:#5C4650;">You don't need to hustle 24/7. You don't need to know everything. You don't need to compare your chapter one to someone else's chapter twenty.</p>
-              <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.7;color:#5C4650;">We're building this intentionally.</p>
-              <p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.6;color:#EC5C82;font-weight:bold;">One skill. One opportunity. One money move. One brave decision at a time.</p>
-              <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#3A1B32;">Welcome to the Girl Gang. \ud83e\udd17\ud83c\udf80</p>
-              <p style="margin:0 0 20px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#5C4650;">We're so glad you're here.</p>
-              <p style="margin:0;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#7A2039;">Princess</p>
-              <p style="margin:2px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#8A7480;">Her Digital Playbook<br>Your digital big sis on money, careers, business &amp; opportunities.</p>
+            <td bgcolor="#FFFAF6" class="gutter" style="background-color:#FFFAF6;padding:56px 48px 20px;">
+              <p style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.8;color:#3F2B36;">Please don't think you have to become a completely different person to build the life you want.</p>
+              <p style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.8;color:#3F2B36;">You don't need to hustle around the clock. You don't need to know everything. You don't need to compare your chapter one to someone else's chapter twenty.</p>
+              <p style="margin:0 0 26px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.8;color:#3F2B36;">We're building this on purpose, <em style="color:#7A2039;">one skill, one opportunity, one money move and one brave decision at a time.</em></p>
+              <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.8;color:#3F2B36;">Welcome to the Girl Gang. We're so glad you're here.</p>
+              <p class="display" style="margin:22px 0 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:30px;line-height:1.1;color:#7A2039;">Princess</p>
+              <p style="margin:6px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:14px;line-height:1.6;color:#7A5A68;">Her Digital Playbook, your digital big sis on money, careers, business and opportunities.</p>
             </td>
           </tr>
 
-          <!-- ============ P.S. CARD ============ -->
+          <!-- ============ P.S. ============ -->
           <tr>
-            <td class="px-mobile" style="padding:0 28px 40px;">
+            <td bgcolor="#FFFAF6" class="gutter" style="background-color:#FFFAF6;padding:20px 48px 52px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td bgcolor="#FDE9A8" style="background-color:#FDE9A8;border-radius:16px;padding:20px 22px;">
-                    <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#6B5416;">P.S. \ud83d\udc97</p>
-                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#5C4650;">Save this email. You never know which little idea you discover inside Her Digital Playbook will become your next big money move.</p>
-                  </td>
-                </tr>
+                <tr><td height="1" bgcolor="#E9D5CC" style="height:1px;line-height:1px;font-size:0;background-color:#E9D5CC;">&nbsp;</td></tr>
               </table>
-            </td>
-          </tr>
-
-          <!-- ============ MOVE TO PRIMARY REMINDER (placed at the end, not the top, so it doesn't distract from the main welcome message) ============ -->
-          <tr>
-            <td class="px-mobile" style="padding:0 28px 36px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td align="center" style="border-top:1px solid #F3D9E0;padding:20px 10px 0;">
-                    <p style="margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#8A7480;">
-                      \ud83d\udccc Girl if you don't find our email, check promotions tab in your Gmail app, Tap the three dots menu at the top right, click on <strong>MOVE TO</strong>, then move us to <strong>Primary</strong> to keep receiving more beautiful emails. Don't miss the life-changing opportunities we've got for you. \u2728
-                    </p>
-                  </td>
-                </tr>
-              </table>
+              <p style="margin:22px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.75;color:#5C4650;"><strong style="color:#3A1B32;">P.S.</strong> Save this email. You never know which little idea inside Her Digital Playbook will become your next big money move. And if it landed in Promotions, drag it to Primary (in the Gmail app: tap the three dots, choose Move to, then Primary) so the next one finds you easily.</p>
             </td>
           </tr>
 
           <!-- ============ FOOTER ============ -->
           <tr>
-            <td align="center" bgcolor="#3A1B32" style="background-color:#3A1B32;padding:36px 28px;">
-              <p style="margin:0 0 14px;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#F6C9D6;">Her\u2661 Digital Playbook</p>
-              <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:2;color:#EAD9E5;">
-                <a href="https://herdigitalplaybook.com/" style="color:#EAD9E5;">Home</a> &nbsp;\u00b7&nbsp;
-                <a href="https://herdigitalplaybook.com/#articles" style="color:#EAD9E5;">Articles</a> &nbsp;\u00b7&nbsp;
-                <a href="https://herdigitalplaybook.com/#tools" style="color:#EAD9E5;">Free Tools</a> &nbsp;\u00b7&nbsp;
-                <a href="https://herdigitalplaybook.com/pages/about.html" style="color:#EAD9E5;">About</a> &nbsp;\u00b7&nbsp;
-                <a href="https://herdigitalplaybook.com/pages/contact.html" style="color:#EAD9E5;">Contact</a>
+            <td align="center" bgcolor="#2B1026" class="gutter" style="background-color:#2B1026;padding:42px 32px;border-radius:0 0 6px 6px;">
+              <p class="display" style="margin:0 0 18px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-size:22px;line-height:1.2;color:#F6C9D6;">Her&nbsp;&#9825;&nbsp;Digital Playbook</p>
+              <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:2;color:#D9BFCB;">
+                <a href="https://herdigitalplaybook.com/" style="color:#D9BFCB;">Home</a>&nbsp;&nbsp;&nbsp;
+                <a href="https://herdigitalplaybook.com/#articles" style="color:#D9BFCB;">Articles</a>&nbsp;&nbsp;&nbsp;
+                <a href="https://herdigitalplaybook.com/#tools" style="color:#D9BFCB;">Free tools</a>&nbsp;&nbsp;&nbsp;
+                <a href="https://herdigitalplaybook.com/pages/about.html" style="color:#D9BFCB;">About</a>&nbsp;&nbsp;&nbsp;
+                <a href="https://herdigitalplaybook.com/pages/contact.html" style="color:#D9BFCB;">Contact</a>
               </p>
-              <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#B89AAE;">herdigitalplaybook.com</p>
-              <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#B89AAE;">You're receiving this because you joined the Her Digital Playbook Girl Gang.</p>
-              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;">
-                <a href="{{UNSUBSCRIBE_URL}}" style="color:#B89AAE;text-decoration:underline;">Unsubscribe</a>
+              <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#A98A9B;">You're receiving this because you joined the Her Digital Playbook Girl Gang.</p>
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;">
+                <a href="{{UNSUBSCRIBE_URL}}" style="color:#A98A9B;text-decoration:underline;">Unsubscribe</a>
               </p>
             </td>
           </tr>

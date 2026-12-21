@@ -106,7 +106,7 @@ async function sendWelcomeEmail(name, email) {
   // strongest Promotions-tab triggers Gmail's classifier checks —
   // so the plain variant gets a genuinely plain, conversational
   // subject instead of the branded one.
-  const subject = EMAIL_VARIANT === 'plain' ? `Welcome, ${name}` : '✨ Welcome to Her Digital Playbook ✨';
+  const subject = EMAIL_VARIANT === 'plain' ? `Welcome, ${name}` : `Welcome home, ${name}`;
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
