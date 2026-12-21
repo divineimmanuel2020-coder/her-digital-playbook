@@ -1,0 +1,156 @@
+# One-click, ONE FILE: replaces the welcome email with the new editorial "Welcome home" design.
+#   - api/welcome-email-template.js is replaced with the redesigned email
+#     (the {{SUBSCRIBER_NAME}} and {{UNSUBSCRIBE_URL}} placeholders work exactly as before)
+#   - the subject line of the styled welcome email changes from the emoji one to "Welcome home, <name>"
+# The plain version of the email and the sending logic are not touched.
+# How to run it: upload this file to .github/workflows/ -> Actions tab -> "Redesign Welcome Email"
+# -> Run workflow. Vercel then deploys it, and the next person who signs up gets the new email.
+# If any check fails, nothing is saved. Running it twice is safe. You can delete this file afterwards.
+name: Redesign Welcome Email
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ACTOR: ${{ github.actor }}
+  ACTOR_ID: ${{ github.actor_id }}
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Write the new welcome email
+        run: |
+          cat > "$RUNNER_TEMP/email.b64" <<'B64EOF'
+          H4sIANnKKGsC/+1c6XLbSJL+76eoZu+27VmCB3iIoiTPUBRla0a2FBI9XsfEhKYIFMmyQBQaAEWxHR2xD7FPuE+ymVkF8AIp6vC1246wTRKF
+          OjO//LIyq4p/Ygf3+fOMMfahc9o+e9uxOm9bJ6dWt/P2/LTV7RT+eokPcx+E56iRYEP4J8f+57/+m8VDwYQrYxVK7rFQuCKSA5+pPj15I0J2
+          JAcyhmfnHp/2lLrGiiamHjHi0iuwFnO4N8qzER/w36QvrCieeoJ5Io6hAulHseAu1slZFHPnGj5iLY7y1BiahLdDN2oyV4iABd54xLjvsoHy
+          3DzzeDgQDDsgHRaJUPbZECrzoJUoj5UoX0BFNyK0PKipL3gMVeapBs4CEUbKh86brvRDNWLnofQdEUWFZ/h+d6KgTe6IIbQHxRkPBYsmPAig
+          ut6U8UAWo3EvckLZE4VP8DyGfkDtsRwJ6oG45U7sQcmI9URfwes4sb6Kh9IfMN5T45gmE9/CXzw1gLE4Q+4PhNukTjD2+fPl+8PL9sXJYefi
+          6l3rbef33+FX65V+M2k/fB7BGsF4fD4SyYvv36WvXr2/OJ17UYa69NhPa2Awc9fU5uFYejGD/uoytJTM8aTw44i9eI1f84z+YyPVkx5M6tk4
+          9kAC8qwVBB61/5ZKfeRDpV428QeLdWAtprBuUxy3hPliofLEQS4IBcxAzGOp/ByLeQ9rrJdKwS2bSBc+T2Q81GOKlCdh8gcoILBo3PN6IDVR
+          Hh6AKDBcqYiNA3oDW2lfXsIcBYEK44LuRBdmTfmwKBJkUuhFjYehEPAplo4nirFSnhacqMA63BmyISwghymJxW2s+6GFKBXTpCPUD1Icmp0o
+          lh6qDodOgWJ4TJLymKHML52eXdbzFIzGdM10+E0i1GwcCdK1PpeofBEI55RNhoJGIJI6oCtqgu31YAlhxXRrL2hhzKrIs0v69JLGgZ1n2HsW
+          K/ZaqHAgORO4Vrpu4UWC+nIvyGF/Kj57Jm5x5mGeQNETALoiALpKAIgdsH/t/3R01u5+PO+wYTzyXj3bx/9AUPzBQU6ASNyOPD86yA3jOGgW
+          i5PJpDCpFKCfxfLu7m7xFkubQs2bg9w49JuRM4QliKyRdEIVqX5sASo1b2bl1KZyqt+XjjD/5bA/sAbw30jEHNUzjER8kHvfPbYaueRn1LuD
+          3I0UExxyDsccw3Ic5ECE4+GBK26gLou+wAL4MgZUtSJAR3FQLpTSanCMlvh1LGEg/2m9b1ltNQpAM0An5uo86RwIdyCWGielsGhI84U9ORjG
+          S0WNTgjXmn8pynorlrEnXs3bB5STLPzfL+qyz/Z/sqx/gKyPIvVP+KYxP54G0DCqUNGJIqiZsZ5yp/lE4WPA9ADgmX0mubX6fCS9aTORyDx7
+          3gVcjdg7MWEXasT953kD+z/JEQ6G+/Ee+/3ZfpHaw178A3G1/0/Lgi+Ibgz0vK/lKAJBIvUoDJQaeALAPCrACLFv9p912weJsv2HUbYmDjc/
+          gYn5SylfK5X2yuZfAKtfXF3mAC1EDpTeg1nGjkRDIWgiN04DjHoEBk36zdIeC7iL9gA/WqDH1zK28AUrkr8Ji7ufxlHcLJdK/w6PR9G6R6jR
+          g1CNfbPGzZ+PK5360THOEdOTDo32VAi2DUt4PIhEM/mwh4tnUSnLiwKwgs1SEM//Gs79ijXK0SCtD3uOmGWBpYHZMj0CQMYfmz5Y5j0CU8sV
+          jgoJ+M2vOCAJIhgGyqPfrZFyRbMnnTH81S2hiGS/jU8LZiGW5Oj5MnKC+NwpWrrGv4yAB3FtNQCyhfAJN1+M+K1W6GbdBmP1kn0mrC3AigOi
+          fmb6GY59SUSp1GBMxONzstrAUvpx066C1ZsvnTwNaSJXHpvKAKhhXVD7kmGjQDSr9lLxhUUplBqZddkLddiNjXWUa1l1aDL3mZm1aJJhWyi4
+          eXLofQvGPpufZomVWBk7U8p6QzM9w/LSybcrpaXezxZtZ6lpMyQ+Bnhb20AgaVxrej+rfOXRHbVjvZa3MFo91NLa0uHS3Og31pVeFY7yTnbx
+          UE3S0vdev6RDZqGq65YLGzG49+A2NgtEL/ZxLQTBxfo2sPS80SgaW0+dox8Pcikyz4B5LboCokONaAHBnRBYGSj5i6F0XYANYLrIEAi9XjK0
+          S1DUlTdJQ0k3Cc1QmIzUlPZQ+PpA7Jq6pj3EYfgomkDe9ubWNLjdW9BP+L7SvzVeRZ4BMX8OyiP9Atp3gRx9MgSvBkQWmJxwYu09xUShBRuM
+          cXpPnrtEcVlfhlFc+MXvRcHeL79N/E973/NnnPkiTL1eLm0Os9wRTd9yKITAjgDYjQwc5Er6O5rB5Lu2fvqj9lEOcmbic8kab5IcXJn9ONQf
+          8CN4GUDEfOB2Ao1iWkkiiATOZUT5Sh2WWgtf8vLaMTkej4BPk51KRwgc5l4DND0xBhC9tb05g0jf57tjdGLBRXjbuuy+6bSOFn/VajEbRjj/
+          dZtJQVywbd0+W/izz5coINhNV7PYwJBYIoFplZk0Y6VaqBgmyU/m1WhxWskdNCRhIaskRHMQrd1YVVPvdszpO5q3RYVP1L3SKh9WbOgraDKg
+          G3Tvle5kRqeSHsy3R2hSm8FHp11rN7A+o0Q/7zbs2p6peXmai3zlpzmUm2+6hbtL+TfCuxHgfUMXuB9ZK/0gWKONGstIY7O2PPBCPenqTqvW
+          qjcSsLZiFTSrJA1HJ69Puq1TBo7nx8Ozs78ZAFjseuwuiF8R5W+jFL/pXJzdW4Jn8GAflkt2PVVKTQs3oIUun5qiOprYKsJADRHA8PmQu3Ic
+          NeEXVtc0IkMZnhz0MvRieeyzGchQ2kopS2nvhrPtO4j9wcbNAKvVnCFmBzl7HrPbuy27VlkCuSpKkRE3e0n88PtMYLP4ga4yVSASNJIu+AeH
+          ljlPS9I4L5PbT/WaCR2WE5mb8x6WsSulPl8GxCZ69tCLns1ezV7R7VJtWf+tUmEOnY6PwYi2YXLn9ynyWSynAAyv/OXmesVAr1U/80qwcaa3
+          m1bCyMbKpO2k2H14VDk6gi58BIJ3IxjuErBPCgq7azfz2WsZeuw1hzGwCUymz3pj6dE2tfQdml2Hgy+M++LACVWAuhjliRgGIXcQzXF/GJoD
+          BslpU7wAZHFEm8rgSQ884IyGceI+IyxM8PXWpVK9Y13uZE+Jf/E4gNzY77WEZwZU2ixvMBfGbi/aheoGoL0fUwKHalAk5m/ZpVLJUj7KYEFv
+          yS55NZKeWeSDpfarjAqCq7F3f1pQS94yMNJTnruME6VCZQEm4A+M/DLmYUxRAlKAf7Pz0Hnt0GSQl7uEcZNImiePR/jMSh5AVz68aXXZx7P3
+          z09P2fHJuyPkL51H8BeY0NbxPfiLLp+uP4K95i/laiZlH9qpmbLXmidQ5fqSCH1hI1VZNVLl2gr5/oDuswcAGQFqItph0LOnbsEI2SsjDTJG
+          ZS8P6x4Wob7eItQ7tWq9DB08T6A6DybTF2AXEM0noYRV9GcxQE/2Ab3fKVCRcAwo7+MnHnKAI7AhoXSGItIA/o1IJsokjA29EaJyCasrL4Dl
+          7lGt3U6FZ26PZHnPZDOV0/VkULn7GCQj1Olu22xC6o0cuzGID87LEguFx9DBlF/g/iZhKH16CHvI9iztFc+yUJk5WHapsgvjfwsiMyUjH61D
+          xqWh4rZa9ujSEZXJMlP7DxT8DN8wVc3qcaVVrUHfL0CuZQSyzyZ8GtEeFw99pg1YnsGKTxKFJUapWQ4ohQ8tm9+iGLRjhJJ/P47yh7R+C2lt
+          E18F4gmDGAc/nsS2/05CeCr9a+Ge+Iy7GFPOs4h7PJyCXA5ULAlc84DaIxULYO7hNb2EAIxZKFPlu1qsNaL+Ibs/huwm7ll0LcEw/nCi2zrJ
+          sz5oH1AhNOl5diPDeAzjgb4CCMOvGmBN+gFzAFdpw9UMGFg6epEOvgO+Y8Cnf8jtDyG3h+MIc5eA/rqC/3hym6hdECp37MS0v4EvsZ4Zl9Db
+          H2k6YS8kst+jFDpOMqFjaIC54MVjoGzKrn01+UN+fwj5PaM8qTHma/2AHPevqgci2xeUEjiUASZKOkMFdIG+6Wxa9OIiZArxUDMDyl/ViYU3
+          wJdQcj15I/6Q2B9CYrsKplzH6cUo8Hj8A8ptm3vOGLquQpBYZyica3TV4DPt0BnIDdUoAMFF8XS4T9mxlBLNwTFz/68QhKfa9Ts8eW1dnlyy
+          d2fdb7jZR9lYOliZHZ//tiFJ00Zlwwa71nfcUl671T6/8PNCUVpc7e3iFNU0jcqubwiOButyD+a2EsvVr7tDau+sR6t0g/RI+c9jNuEyZmM/
+          lh6pcx8cBVBFQC8RC6D7xJrWxYeeMoaWsWOaglOtXa3XcA3xBMEEKwATqfDYSojmE0MJGPsif0WHwZDy6k88CGCuSJKZCnW5Eabdq34fLGys
+          AK8IxHqYfcU4o5MSrsSn6A71pY+OExJRFUmqhrOp4ObcCtJJ9hEmzqXZ9HFPlhL49UGTvhzQKQU1jnUxiv9RqdgMgI34NRbt6dMwtKP3+IDc
+          U4HXZbd10dVxihfHnVb3/UXn5WNArNGpdHbuAWJUPiNisSbJaNuIhf1dhixO+qSDlO1MeX0orVqQ4F88WCKuM8MX3xa7k5w2SjxO04fTtu1y
+          dROBswkcZ7kod4btnyA8ujaOiJn0ZjgLWc3Q59CZNQlTXHA8NYYu83BKzUW7n66rrntdpBNExXHgKe4WJ1dVu5H/9Qpzj/P9q0/BoHhT3mnU
+          GzulasmG7nniqmT+8LKoNsr9aq/B+z3Rr5Z5vbZTqu1e3arJr7+6hcAfLM4p94AitbGbydFA4mhNdiri5xHiitBeBc1CEmnV87ASIdah4fkl
+          Wcyo3pvLol4KaZdLm2zyumXMjvVuwZdJwu4gy3dmfmxhs+2vbLOrKxBh11ZcjC2W9h7G+skdip3V7UdzDDWKRWD1phb+j2c7dYRzbgwU7DRb
+          PDrG00xToCOBhh1tvvmCJw5Bo9hQTfCnIJQOHkgl78T8NhAxC7gEWsfBC58W2AnOXKollDw95HpL3iRQr5+5J0zJuH+uRTUr12JRMIxC9lQc
+          qxGJvz6umShhkpA5K6DDcO5sQu6lkF+ScnQ/nLG3Z0A4zk/af7v8dmRjzmOqf0uPCQeV7RAftivtoydwiKmeBzrEGbBiLLhtPwhZsvdfMnLs
+          Vt2DFu34Csr2AMcGT+QyT8aYXDlSoWhm6Pf3QZ30EaS0yRq2uJ4xweM5vlS2n4YvDXHnTVloWixuefIG8UIDmGXOdFsRFMKfEbZhVemE7rZM
+          Csf4cBoFtnKFRu2W6vXdSq2ySKP6ZbuENKpRg78uF7zX2+nv2KWraawGk8kijaqVNtCoN9qQkLFFQcIZSSxUcsrdzIgxZDgjm4gVEakZr4Lm
+          Z2nN2xOrNJ35PsQqg/Ww2em0ZQJU1psfX9lLKu9usW3RwVSRtdN/P/JTfgT5qa4/BZEC0jH0yKMQnE5awQO1Hu6r4sly3BfQiV/e9PHU42Hq
+          +3BSUvn+SMkqpIYPg9SU/j8SUvE6i6iYBN8FqHUsLCfdYL+vL/r0CNqoleo7jUpjEUHdnSo5ortlIar9nUqjXq/Zttu/GpWB2sptEBTHzI6T
+          gbMLGDibRRa+AkZWASLJ//h/iZHn5A8RKFIaEm2ROsrvg0r53xtIdu+Ul8ej41aa+P2BYTeckjph978b/+wD7gb/vXOBmeys9YAE9rUnKrTS
+          bu+wGSVPd4cbxmHL8NXu3PH5qls9q8GOWurNHNfbu0d1JA8YXzjlA0UZsqfKd5Vf2O+F+kHLcUKOD7oqhIrV7Mk76LfqSXyGvfwIAFC4n+dz
+          /6PI854f3bNg9ud/oEN/GdhH5mZmiqqP2SvbFN9KD4l9mE/84HhlmjmlldztRqe1WBeDARgPoMNh5kIhpMH0QxNYMQ/JV5nPoMkzD7Os8XdM
+          ozbJfbgBZgJQEYxbR6DSzHKQoYEAAAr1AQQAzWshAsoi9BX7NHYH0F7GvtkDUOW8c3F59q51yk473S6Ay7c7FVNPY0ylNVCSYSMbD5eM1Vht
+          IzXox/ZhBbHgHNYuEibIiBGhaxKRIb+hK6F6QufJz0duZyFMnSFH5fAcIVkUPFWSbpNkwsO3GOZSIBV6PBxHuH1j0vn0XWvAFVdirlAUU/vm
+          Yq9ZRYzfpZmRM+QByjsF2RSY45HAj3jnGl4LZ57GE5jC6dYz9JhDQ9vM0AeBcJCeB6WwIKxtMA4DFQFe7ItR0qvl0MFSiHwGDlP9w0zv9YEL
+          TLUMUcBc4ciIAt/padL9ohi92nZOql96SjQ2xvr+v/TwbIHpyYrUVgde76QIdrLR9jXjxqtpZ+WVmFByd+Y261HPGMPT8Hlz9QPderFypDmv
+          Vc5Qc9aTYG605JLUpQea82l2rzn0M2fAnsbMFC4L38622N9JEtb6kML3kGOXFVKwHye3tW2yi/ajGKj0YAk/Z041iA5eVoVlXrFLMr0Iv+a+
+          XbQ2PpE3MkSToXSGSfQB05Hwyl2MO2ae+J/gbaXGipOm+OI2JjWZoXKBYXxD9jHOiedawaRJn50D5VfmAgA35AMdGcX7dEd4MukFFCFUpFtR
+          eRA0WcwD7VTS1auuiinRU4H5YG8V8Yk8PveTOl4mN6tSn9As9CUm2iN7AFYis3YvH6CZx2dnD+F9a53JR17uQvf3UdrO4n6TOe/M6g9zM7NI
+          1BNfTGSv5hrZK84lSOHCbUL6y+q1og/khdtvmyw4dUk3j3YPj9uHmbc93fcaqeUa34CK4VaKGf3cvw9u62dzfXG0ttGWKfDUDdO21tpWcT+N
+          to6eut0A70gu0iXaiztnK+PGIl+kcTytxp07mm/rQll3Ym0p2PUHybW9niW1dhut3UNzHwyw0VA4QgcWyZaACeCYTY/YuvUtMds5J080jk06
+          mXHt+fLamPEvX+4GOCxCbArqfz+7GH2blbvD1CwxjFnphI6kBfaLeAqD7qHEq7D/tffsfwFvMLsX7F8AAA==
+          B64EOF
+          base64 -d "$RUNNER_TEMP/email.b64" | gunzip > api/welcome-email-template.js
+          wc -c api/welcome-email-template.js
+
+      - name: Update the subject line
+        run: |
+          python3 - <<'PYEOF'
+          import sys
+          p = 'api/subscribe.js'
+          s = open(p, encoding='utf8').read()
+          old = "EMAIL_VARIANT === 'plain' ? `Welcome, ${name}` : '✨ Welcome to Her Digital Playbook ✨';"
+          new = "EMAIL_VARIANT === 'plain' ? `Welcome, ${name}` : `Welcome home, ${name}`;"
+          if new in s:
+              print('Subject line already updated.')
+          elif s.count(old) == 1:
+              open(p, 'w', encoding='utf8').write(s.replace(old, new))
+              print('Subject line updated.')
+          else:
+              sys.exit('ERROR: could not find the subject line in api/subscribe.js. Nothing was saved.')
+          PYEOF
+
+      - name: Check the email is valid and complete
+        run: |
+          node --input-type=module -e "
+          import { WELCOME_EMAIL_TEMPLATE as T } from './api/welcome-email-template.js';
+          import { WELCOME_EMAIL_TEMPLATE_PLAIN as P } from './api/welcome-email-template-plain.js';
+          const must = ['{{SUBSCRIBER_NAME}}', '{{UNSUBSCRIBE_URL}}', '</html>', 'Welcome home'];
+          for (const m of must) if (!T.includes(m)) { console.error('ERROR: new email is missing ' + m); process.exit(1); }
+          if (T.length < 15000) { console.error('ERROR: new email looks too short'); process.exit(1); }
+          if (!P.includes('{{SUBSCRIBER_NAME}}')) { console.error('ERROR: plain email changed unexpectedly'); process.exit(1); }
+          console.log('OK: new email has both placeholders and is', T.length, 'characters.');
+          "
+          node --check api/subscribe.js
+          node scripts/check.mjs
+
+      - name: Make sure nothing unexpected changed
+        run: |
+          git status --porcelain | sed 's/^...//' > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          if grep -vE '^(api/welcome-email-template\.js|api/subscribe\.js)$' "$RUNNER_TEMP/changed.txt"; then
+            echo "ERROR: the files listed above changed but were not expected to. Nothing was saved."
+            exit 1
+          fi
+          echo "Only the expected files changed."
+
+      - name: Save the change under your own GitHub name
+        run: |
+          git config user.name "$ACTOR"
+          git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit. The new email was already in place."
+          else
+            git commit -m "Redesign the welcome email: editorial Welcome home design"
+            git push
+          fi
