@@ -109,7 +109,7 @@ for (const item of ALL_ITEMS) {
   const paras = item.content.split('\n\n').map((b) => b.trim()).filter((b) => b && !/^(##|%%|- |> |###)/.test(b) && !/^\p{Extended_Pictographic}/u.test(b));
   const lastPara = paras[paras.length - 1];
   if (lastPara) {
-    const probe = lastPara.replace(/\*\*/g, '').slice(0, 40);
+    const probe = lastPara.replace(/\*/g, '').slice(0, 40);
     if (!text.includes(visibleText(probe))) fail(where, 'end of the article text was not found in raw HTML');
   }
 

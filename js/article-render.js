@@ -59,6 +59,8 @@ const CALLOUTS = {
 export function applyBold(text) {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    // ITALIC_SUPPORT: *text* becomes <em>text</em> (after bold has been handled)
+    .replace(/(^|[^*\w])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![*\w])/g, '$1<em>$2</em>')
     // [label](/internal-path) — internal links only, so a typo can never
     // produce a javascript: or off-site link.
     .replace(/\[([^\]\n]+)\]\((\/[^\s)"<>]*)\)/g, '<a class="article-link" href="$2">$1</a>');
